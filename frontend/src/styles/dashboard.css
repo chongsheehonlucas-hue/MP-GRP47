@@ -353,3 +353,30 @@ body { margin: 0; }
 
 /* Grey box shown when there is nothing to list yet */
 .empty { margin: 0; padding: 14px; border-radius: var(--radius-md); background: var(--bg); font-size: 14px; color: var(--text-muted); }
+
+/* Profile button styling */
+button.user__who {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #ffffff;
+  font: inherit;
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Highlight when mouse hovers */
+button.user__who:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Keyboard accessibility */
+button.user__who:focus-visible {
+  outline: 2px solid #ffc400;
+  outline-offset: 2px;
+}

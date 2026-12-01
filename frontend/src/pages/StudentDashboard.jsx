@@ -142,7 +142,7 @@ function CaseCard({ caseItem }) {
 
 // userName: the logged-in student's name (App.jsx sends it in).
 // onLogout: what Log out does (App.jsx sends this in).
-function StudentDashboard({ userName, onLogout }) {
+function StudentDashboard({ userName, onLogout, onOpenProfile  }) {
   const student = STUDENT_SAMPLE
   const displayName = userName || student.name // use the real name if we have one
 
@@ -192,6 +192,7 @@ function StudentDashboard({ userName, onLogout }) {
         userName={displayName}
         roleLabel="Student"
         onLogout={onLogout}
+        onOpenProfile={onOpenProfile}
       />
 
       <main className="page">

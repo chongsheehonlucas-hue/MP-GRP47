@@ -5,7 +5,7 @@
 
 import Icon from './Icon.jsx'
 
-function Header({ searchPlaceholder, menuLinks, userName, roleLabel, onLogout }) {
+function Header({ searchPlaceholder, menuLinks, userName, roleLabel, onLogout, onOpenProfile }) {
   return (
     <>
       <header className="site-header">
@@ -47,7 +47,13 @@ function Header({ searchPlaceholder, menuLinks, userName, roleLabel, onLogout })
 
           {/* 4. Who is logged in, and the Log out button */}
           <div className="user">
-            <span className="user__who">
+            <button
+              type="button"
+              className="user__who"
+              onClick={onOpenProfile}
+              disabled={!onOpenProfile}
+              aria-label="Open my profile"
+            >
               <span className="user__avatar">
                 <Icon name="person" size={18} />
               </span>
@@ -55,7 +61,7 @@ function Header({ searchPlaceholder, menuLinks, userName, roleLabel, onLogout })
                 <span className="user__name">{userName}</span>
                 <span className="user__role">{roleLabel}</span>
               </span>
-            </span>
+            </button>
             <button className="btn-logout" type="button" onClick={onLogout}>
               Log out
             </button>

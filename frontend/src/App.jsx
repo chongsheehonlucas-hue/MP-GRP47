@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import Login from "./pages/login.jsx";
 import Signup from "./pages/signup.jsx";
@@ -72,6 +71,7 @@ function App() {
             userName={user.username}
             onLogout={handleLogout}
             onOpenStudentAnalysis={() => setPage("analysis")}
+            onOpenProfile={() => setPage("profile")}
           />
         </>
       )}
@@ -86,13 +86,12 @@ function App() {
       {/* Student Dashboard */}
       {page === "learner" && user && (
         <>
-          <button onClick={() => setPage("profile")}>
-            My Profile
-          </button>
+          
 
           <StudentDashboard
             userName={user.username}
             onLogout={handleLogout}
+            onOpenProfile={() => setPage("profile")}
           />
         </>
       )}
