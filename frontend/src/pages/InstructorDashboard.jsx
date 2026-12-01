@@ -313,7 +313,7 @@ function ClassOverview({ classResults, onOpenStudentAnalysis }) {
 // userName: the logged-in instructor's name (App.jsx sends it in).
 // onLogout: what Log out does. onOpenStudentAnalysis: opens the Student analysis page.
 // App.jsx sends both in.
-function InstructorDashboard({ userName, onLogout, onOpenStudentAnalysis }) {
+function InstructorDashboard({ userName, onLogout, onOpenStudentAnalysis, onOpenProfile }) {
   // The class results from the database. null means they haven't arrived yet.
   const [classResults, setClassResults] = useState(null)
   // An error message if the results couldn't be loaded. '' means no error.
@@ -343,6 +343,7 @@ function InstructorDashboard({ userName, onLogout, onOpenStudentAnalysis }) {
         userName={displayName}
         roleLabel="Instructor"
         onLogout={onLogout}
+        onOpenProfile={onOpenProfile}
       />
 
       <main className="page">
