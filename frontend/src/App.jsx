@@ -77,9 +77,12 @@ function App() {
       )}
 
       {/* Instructor Analysis Page */}
-      {page === "analysis" && user && (
+      {page === 'analysis' && user && (
         <InstructorAnalysis
-          onBackToDashboard={() => setPage("instructor")}
+          userName={user.username}
+          onBackToDashboard={() => setPage('instructor')}
+          onLogout={handleLogout}
+          onOpenProfile={() => setPage('profile')}
         />
       )}
 
