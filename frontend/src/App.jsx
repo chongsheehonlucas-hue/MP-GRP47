@@ -6,16 +6,36 @@ import InstructorAnalysis from "./pages/instructors_analysis.jsx";
 import StudentDashboard from "./pages/StudentDashboard.jsx";
 import InstructorDashboard from "./pages/InstructorDashboard.jsx";
 
+// Learning Modules feature
+import Modules from "./pages/Modules.jsx";
+import { navigate, usePath } from "./router";
+
 function App() {
-  // Login remains the default page
+  // Login is the default page
   const [page, setPage] = useState("login");
 
   // Store the logged-in user's information
   const [user, setUser] = useState(null);
 
+  // Store completed learning modules/lessons
+  const [completed, setCompleted] = useState([]);
+
+  // Get the current URL path
+  const path = usePath();
+
+  // Check whether the user is viewing a learning module
+  const isModulePage = Boolean(
+    user &&
+    (page === "learner" || page === "instructor") &&
+    path.startsWith("/modules/")
+  );
+
   // Called after successful login
   function handleLoginSuccess(userData) {
     setUser(userData);
+
+    // Ensure the user lands on the dashboard, not a module
+    navigate("/");
 
     if (userData.role === "instructor") {
       setPage("instructor");
@@ -24,7 +44,39 @@ function App() {
     }
   }
 
-  // Log out and return to the login page
+  // Return to the appropriate dashboard
+  function goToDashboard() {
+    navigate("/");
+
+    if (user.role === "instructor") {
+      setPage("instructor");
+    } else {
+      setPage("learner");
+    }
+  }
+
+  // Open profile page
+  function openProfile() {
+    navigate("/");
+    setPage("profile");
+  }
+
+  // Open instructor analysis page
+  function openStudentAnalysis() {
+    navigate("/");
+    setPage("analysis");
+  }
+
+  // Track lesson completion
+  function toggleComplete(id) {
+    setCompleted((prev) =>
+      prev.includes(id)
+        ? prev.filter((x) => x !== id)
+        : [...prev, id]
+    );
+  }
+
+  // Log out and return to login page
   async function handleLogout() {
     try {
       const response = await fetch("/api/logout", {
@@ -37,6 +89,8 @@ function App() {
       }
 
       setUser(null);
+      setCompleted([]);
+      navigate("/");
       setPage("login");
     } catch (error) {
       console.error("Logout failed:", error);
@@ -46,7 +100,7 @@ function App() {
   return (
     <>
       {/* Login Page */}
-      {page === "login" && (
+      {page === "login" && !user && (
         <Login
           onGoSignup={() => setPage("signup")}
           onLoginSuccess={handleLoginSuccess}
@@ -54,62 +108,57 @@ function App() {
       )}
 
       {/* Signup Page */}
-      {page === "signup" && (
+      {page === "signup" && !user && (
         <Signup
           onGoLogin={() => setPage("login")}
         />
       )}
 
       {/* Instructor Dashboard */}
-      {page === "instructor" && user && (
-        <>
-          <button onClick={() => setPage("profile")}>
-            My Profile
-          </button>
-
-          <InstructorDashboard
-            userName={user.username}
-            onLogout={handleLogout}
-            onOpenStudentAnalysis={() => setPage("analysis")}
-            onOpenProfile={() => setPage("profile")}
-          />
-        </>
+      {page === "instructor" && user && !isModulePage && (
+        <InstructorDashboard
+          userName={user.username}
+          onLogout={handleLogout}
+          onOpenStudentAnalysis={openStudentAnalysis}
+          onOpenProfile={openProfile}
+        />
       )}
 
       {/* Instructor Analysis Page */}
-      {page === 'analysis' && user && (
+      {page === "analysis" && user && (
         <InstructorAnalysis
           userName={user.username}
-          onBackToDashboard={() => setPage('instructor')}
+          onBackToDashboard={goToDashboard}
           onLogout={handleLogout}
-          onOpenProfile={() => setPage('profile')}
+          onOpenProfile={openProfile}
         />
       )}
 
       {/* Student Dashboard */}
-      {page === "learner" && user && (
-        <>
-          
+      {page === "learner" && user && !isModulePage && (
+        <StudentDashboard
+          userName={user.username}
+          onLogout={handleLogout}
+          onOpenProfile={openProfile}
+        />
+      )}
 
-          <StudentDashboard
-            userName={user.username}
-            onLogout={handleLogout}
-            onOpenProfile={() => setPage("profile")}
-          />
-        </>
+      {/* Learning Modules Page */}
+      {/* Not linked to dashboards yet */}
+      {isModulePage && (
+        <Modules
+          completed={completed}
+          onToggleComplete={toggleComplete}
+          onBack={goToDashboard}
+        />
       )}
 
       {/* Profile Page */}
       {page === "profile" && user && (
         <>
           <button
-            onClick={() =>
-              setPage(
-                user.role === "instructor"
-                  ? "instructor"
-                  : "learner"
-              )
-            }
+            type="button"
+            onClick={goToDashboard}
           >
             Back to Dashboard
           </button>
@@ -122,3 +171,7 @@ function App() {
 }
 
 export default App;
+
+
+
+
