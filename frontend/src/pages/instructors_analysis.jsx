@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
+import Header from '../components/Header.jsx'
+import '../styles/tokens.css'
+import '../styles/dashboard.css'
 import '../instructors_analysis.css'
 
 function scoreToPercentage(value) {
     return value == null ? '-' : `${value}%`
 }
 
-function InstructorAnalysis({ onBackToDashboard }) {
+function InstructorAnalysis({ onBackToDashboard, userName, onLogout, onOpenProfile }) {
     const [data, setData] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
@@ -77,33 +80,33 @@ function InstructorAnalysis({ onBackToDashboard }) {
     return 'In progress'
   }
   return (
-    <div className="instructor-analysis">
-      <header className="analysis-header">
-        <div className="analysis-brand">
-          <span className="analysis-logo" aria-hidden="true">
-            ◎
-          </span>
+   <div className="app">
+    <Header
+      searchPlaceholder="Search students, modules or cases"
+      menuLinks={[
+        {
+          label: 'Home',
+          href: '#',
+          isCurrent: false,
+          onClick: event => {
+            event.preventDefault()
+            onBackToDashboard()
+          },
+        },
+        {
+          label: 'Student analysis',
+          href: '#',
+          isCurrent: true,
+          onClick: event => event.preventDefault(),
+        },
+      ]}
+      userName={userName}
+      roleLabel="Instructor"
+      onLogout={onLogout}
+      onOpenProfile={onOpenProfile}
+    />
 
-          <div>
-            <strong>Case Readiness</strong>
-            <small>Digital Forensics Case Preparation</small>
-          </div>
-        </div>
-
-        <button type="button" className="analysis-back-button" onClick={onBackToDashboard}>
-          Back to dashboard
-        </button>
-
-        <span className="analysis-navigation">
-          Student Analysis
-        </span>
-
-        <span className="analysis-role">
-          Instructor
-        </span>
-      </header>
-
-      <main className="analysis-content">
+      <main className="instructor-analysis analysis-content">
         <div className="analysis-heading">
           <div>
             <p className="analysis-eyebrow">
