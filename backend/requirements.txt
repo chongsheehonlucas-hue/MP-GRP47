@@ -1,6 +1,8 @@
-fastapi[standard]
+fastapi
+uvicorn
 SQLAlchemy>=2.0,<3.0
 pwdlib[argon2]
 email-validator
 itsdangerous
 python-dotenv
+ollama

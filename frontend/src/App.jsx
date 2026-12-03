@@ -1,63 +1,177 @@
-import { useEffect, useState } from 'react'
-import Login from './pages/login'
-import Signup from './pages/signup'
-import Modules from './pages/Modules'
-import { modules } from './data/modules'
-import { Link, navigate, usePath } from './router'
+import { useState } from "react";
+import Login from "./pages/login.jsx";
+import Signup from "./pages/signup.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
+import InstructorAnalysis from "./pages/instructors_analysis.jsx";
+import StudentDashboard from "./pages/StudentDashboard.jsx";
+import InstructorDashboard from "./pages/InstructorDashboard.jsx";
+
+// Learning Modules feature
+import Modules from "./pages/Modules.jsx";
+import { navigate, usePath } from "./router";
 
 function App() {
-  const [page, setPage] = useState('login') // login / signup (before login)
-  const [user, setUser] = useState({username: 'tester', role: 'learner'})
-  const [completed, setCompleted] = useState([]) // completed lesson ids
-  const path = usePath()
+  // Login is the default page
+  const [page, setPage] = useState("login");
 
-  // Once logged in, any address that isn't /modules/... goes to the first module
-  useEffect(() => {
-    if (user && !path.startsWith('/modules/')) {
-      navigate(`/modules/${modules[0].id}`)
+  // Store the logged-in user's information
+  const [user, setUser] = useState(null);
+
+  // Store completed learning modules/lessons
+  const [completed, setCompleted] = useState([]);
+
+  // Get the current URL path
+  const path = usePath();
+
+  // Check whether the user is viewing a learning module
+  const isModulePage = Boolean(
+    user &&
+    (page === "learner" || page === "instructor") &&
+    path.startsWith("/modules/")
+  );
+
+  // Called after successful login
+  function handleLoginSuccess(userData) {
+    setUser(userData);
+
+    // Ensure the user lands on the dashboard, not a module
+    navigate("/");
+
+    if (userData.role === "instructor") {
+      setPage("instructor");
+    } else {
+      setPage("learner");
     }
-  }, [user, path])
+  }
 
+  // Return to the appropriate dashboard
+  function goToDashboard() {
+    navigate("/");
+
+    if (user.role === "instructor") {
+      setPage("instructor");
+    } else {
+      setPage("learner");
+    }
+  }
+
+  // Open profile page
+  function openProfile() {
+    navigate("/");
+    setPage("profile");
+  }
+
+  // Open instructor analysis page
+  function openStudentAnalysis() {
+    navigate("/");
+    setPage("analysis");
+  }
+
+  // Track lesson completion
   function toggleComplete(id) {
-    setCompleted((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+    setCompleted((prev) =>
+      prev.includes(id)
+        ? prev.filter((x) => x !== id)
+        : [...prev, id]
+    );
   }
 
-  if (!user) {
-    return page === 'login' ? (
-      <Login onGoSignup={() => setPage('signup')} onLoginSuccess={setUser} />
-    ) : (
-      <Signup onGoLogin={() => setPage('login')} />
-    )
-  }
+  // Log out and return to login page
+  async function handleLogout() {
+    try {
+      const response = await fetch("/api/logout", {
+        method: "POST",
+        credentials: "include",
+      });
 
-  const currentModuleId = path.split('/')[2]
+      if (!response.ok) {
+        throw new Error("Logout failed.");
+      }
+
+      setUser(null);
+      setCompleted([]);
+      navigate("/");
+      setPage("login");
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  }
 
   return (
     <>
-      {/* PLACEHOLDER: replace this bar with the real navigation / Home page.
-          Each link below goes to that module's own page. */}
-      <div style={{ padding: '12px 24px', background: '#0c1a2e', color: '#aab4c4', fontSize: 13, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-        <span>Navigation placeholder:</span>
-        {modules.map((m, i) => (
-          <Link
-            key={m.id}
-            to={`/modules/${m.id}`}
-            style={{
-              padding: '4px 12px', borderRadius: 6, textDecoration: 'none',
-              background: m.id === currentModuleId ? '#fff' : '#1a2a42',
-              color: m.id === currentModuleId ? '#0c1a2e' : '#d5dbe6',
-            }}
-          >
-            {i + 1}. {m.title}
-          </Link>
-        ))}
-      </div>
+      {/* Login Page */}
+      {page === "login" && !user && (
+        <Login
+          onGoSignup={() => setPage("signup")}
+          onLoginSuccess={handleLoginSuccess}
+        />
+      )}
 
-      {path.startsWith('/modules/') && (
-        <Modules completed={completed} onToggleComplete={toggleComplete} />
+      {/* Signup Page */}
+      {page === "signup" && !user && (
+        <Signup
+          onGoLogin={() => setPage("login")}
+        />
+      )}
+
+      {/* Instructor Dashboard */}
+      {page === "instructor" && user && !isModulePage && (
+        <InstructorDashboard
+          userName={user.username}
+          onLogout={handleLogout}
+          onOpenStudentAnalysis={openStudentAnalysis}
+          onOpenProfile={openProfile}
+        />
+      )}
+
+      {/* Instructor Analysis Page */}
+      {page === "analysis" && user && (
+        <InstructorAnalysis
+          userName={user.username}
+          onBackToDashboard={goToDashboard}
+          onLogout={handleLogout}
+          onOpenProfile={openProfile}
+        />
+      )}
+
+      {/* Student Dashboard */}
+      {page === "learner" && user && !isModulePage && (
+        <StudentDashboard
+          userName={user.username}
+          onLogout={handleLogout}
+          onOpenProfile={openProfile}
+        />
+      )}
+
+      {/* Learning Modules Page */}
+      {/* Not linked to dashboards yet */}
+      {isModulePage && (
+        <Modules
+          completed={completed}
+          onToggleComplete={toggleComplete}
+          onBack={goToDashboard}
+        />
+      )}
+
+      {/* Profile Page */}
+      {page === "profile" && user && (
+        <>
+          <button
+            type="button"
+            onClick={goToDashboard}
+          >
+            Back to Dashboard
+          </button>
+
+          <ProfilePage />
+        </>
       )}
     </>
-  )
+  );
 }
 
-export default App
+export default App;
+
+
+
+
