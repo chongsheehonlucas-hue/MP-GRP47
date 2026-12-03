@@ -1,0 +1,94 @@
+.lesson-bar { display: flex; justify-content: space-between; margin-bottom: 16px; }
+.menu-toggle { display: none; }
+
+.lesson-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
+
+/* ---------- Sidebar ---------- */
+.sidebar { padding: 16px; position: sticky; top: 16px; max-height: calc(100svh - 32px); overflow-y: auto; }
+.sidebar-progress { font-size: 12px; color: var(--muted); margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.sidebar-progress .row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+
+.sidebar-title { font-size: 17px; margin: 2px 0 14px; line-height: 1.3; }
+.lesson-no { color: var(--muted); font-family: var(--mono); font-size: 12px; margin-right: 8px; display: inline-block; min-width: 26px; }
+
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sub-button {
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 7px 10px; background: none; border: none; border-radius: 6px;
+  text-align: left; font-size: 14px; color: var(--muted);
+}
+.sub-button:hover { background: #f4f6f8; }
+.sub-button.active { background: var(--yellow-soft); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--yellow); }
+
+.status {
+  width: 14px; height: 14px; flex-shrink: 0; border: 2px solid var(--line);
+  border-radius: 50%; display: grid; place-items: center; color: #fff;
+}
+.status.done { background: var(--navy); border-color: var(--navy); }
+
+/* ---------- Lesson ---------- */
+.lesson { padding: 28px 32px 24px; }
+.lesson h1 { font-size: 30px; margin: 4px 0 24px; }
+.lesson h2 { font-size: 17px; margin-bottom: 6px; }
+.lesson section { margin-bottom: 24px; max-width: 640px; }
+.lesson p { line-height: 1.6; }
+
+.pager {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+  .menu-toggle { display: inline-flex; }
+  .lesson-layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; position: static; max-height: none; }
+  .sidebar.open { display: block; }
+  .lesson { padding: 20px; }
+  .lesson h1 { font-size: 24px; }
+  .pager { flex-wrap: wrap; }
+}
+
+.lesson .lesson-text p + p { margin-top: 12px; }
+
+/* Lesson links in the sidebar and pager are <a> tags, so reset link styling */
+.sub-button, .pager a.btn { text-decoration: none; box-sizing: border-box; }
+
+/* ---------- Lesson materials (videos, slides, files) ---------- */
+.materials { margin-top: 24px; display: flex; flex-direction: column; gap: 24px; }
+.material { margin: 0; }
+.material figcaption { font-weight: 600; margin-bottom: 8px; }
+.material video { width: 100%; max-height: 520px; background: #000; border-radius: 8px; display: block; }
+.material iframe { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 8px; display: block; background: #fff; }
+.material-link { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--ink); }
+.material-note { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.material .btn { text-decoration: none; }
+
+@media (max-width: 800px) {
+  .material iframe { height: 360px; }
+}
+
+/* ---------- Knowledge check at the bottom of a lesson ---------- */
+.check { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 640px; }
+.check h2 { margin-bottom: 12px; }
+.check-q { border: none; margin: 0 0 20px; padding: 0; min-width: 0; }
+.check-q legend { font-weight: 600; padding: 0; margin-bottom: 10px; }
+.check-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; margin-bottom: 8px;
+  border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+}
+.check-option:hover { border-color: var(--navy); }
+.check-option input { accent-color: var(--navy); }
+.check-option.right { border-color: #1f7a4d; background: #e8f5ee; }
+.check-option.wrong { border-color: #b3261e; background: #fdecea; }
+.check-result { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 14px; line-height: 1.5; }
+.check-result.right { background: #e8f5ee; color: #14532d; }
+.check-result.wrong { background: #fdecea; color: #7f1d1d; }
+.check-q .btn { margin-top: 4px; }
+.check-locked p { color: var(--muted); margin-bottom: 12px; }
+
+/* ---------- Video and Slides sizes ---------- */
+.lesson .materials { max-width: none; }
+.material video { max-height: none; aspect-ratio: 16 / 9; }
+.material iframe { height: auto; aspect-ratio: 16 / 9; }
