@@ -1,0 +1,323 @@
+/* MP-GRP47 | Login, Sign Up and Profile
+   Shared navy/yellow visual language from the student and instructor dashboards.
+   All rules are scoped to account/profile pages, so dashboards are not changed. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --account-navy: #0f1b2d;
+  --account-navy-soft: #26354d;
+  --account-accent: #f5b700;
+  --account-bg: #f5f6f8;
+  --account-surface: #ffffff;
+  --account-border: #dde2ea;
+  --account-muted: #4b5565;
+  --account-font: Inter, system-ui, sans-serif;
+  --account-heading: 'Space Grotesk', Inter, sans-serif;
+}
+
+/* Undo Vite's starter #root and body centering ONLY on these pages. */
+body:has(.account-page),
+body:has(.profile-page) {
+  display: block;
+  min-width: 320px;
+  margin: 0;
+  background: var(--account-bg);
+  color: var(--account-navy);
+  font-family: var(--account-font);
+}
+
+#root:has(.account-page),
+#root:has(.profile-page) {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.account-page,
+.account-page *,
+.profile-page,
+.profile-page * { box-sizing: border-box; }
+
+/* Login and Sign Up cards */
+.account-page {
+  position: relative;
+  width: min(460px, calc(100% - 32px));
+  margin: clamp(32px, 8vh, 88px) auto 40px;
+  padding: 42px 36px 34px;
+  overflow: hidden;
+  border: 1px solid var(--account-border);
+  border-radius: 16px;
+  background: var(--account-surface);
+  box-shadow: 0 18px 50px rgba(15, 27, 45, 0.09);
+  font-family: var(--account-font);
+}
+
+/* Dashboard-inspired evidence-tape accent, without changing any HTML. */
+.account-page::before,
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(135deg, var(--account-accent) 0 13px, var(--account-navy) 13px 26px);
+}
+
+.account-page h1 {
+  margin: 0 0 10px;
+  color: var(--account-navy);
+  font-family: var(--account-heading);
+  font-size: clamp(25px, 4vw, 31px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.account-page h2 {
+  margin: 0 0 26px;
+  color: var(--account-muted);
+  font-family: var(--account-font);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.account-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0;
+}
+
+.account-page form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-page label,
+.profile-card label {
+  display: block;
+  color: var(--account-navy);
+  font-family: var(--account-font);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.account-page input,
+.profile-card input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #c5ccd8;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: var(--account-navy);
+  font: 15px var(--account-font);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.account-page input:hover,
+.profile-card input:hover { border-color: #8a94a6; }
+
+.account-page input:focus,
+.profile-card input:focus {
+  border-color: var(--account-navy-soft);
+  box-shadow: 0 0 0 3px rgba(245, 183, 0, 0.32);
+}
+
+.account-page button,
+.profile-card button {
+  min-height: 46px;
+  padding: 11px 16px;
+  border-radius: 9px;
+  font: 600 14px var(--account-font);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.account-page form button,
+.profile-card form button {
+  border: 1px solid var(--account-navy);
+  background: var(--account-navy);
+  color: #fff;
+}
+
+.account-page form button { width: 100%; margin-top: 3px; }
+
+.account-page form button:hover:not(:disabled),
+.profile-card form button:hover:not(:disabled) {
+  border-color: var(--account-navy-soft);
+  background: var(--account-navy-soft);
+  transform: translateY(-1px);
+}
+
+.account-page > button {
+  display: block;
+  width: 100%;
+  border: 1px solid #c5ccd8;
+  background: #fff;
+  color: var(--account-navy);
+}
+
+.account-page > button:hover { background: #eef1f6; }
+
+.account-page button:disabled,
+.profile-card button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.account-page button:focus-visible,
+.profile-card button:focus-visible,
+.profile-card a:focus-visible {
+  outline: 3px solid var(--account-accent);
+  outline-offset: 3px;
+}
+
+/* Keep status messages and navigation clearly separated. */
+.account-page > p[role='status'] {
+  margin: 14px 0;
+  color: var(--account-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.account-page > p[role='status']:empty { display: none; }
+.account-page > p[role='status']:empty + button { margin-top: 18px; }
+
+/* Profile page (including loading, errors and password-updated views). */
+.profile-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 80px 20px 60px;
+  background: var(--account-bg);
+  color: var(--account-navy);
+  font-family: var(--account-font);
+}
+
+.profile-card {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 36px clamp(22px, 5vw, 40px) 40px;
+  overflow: hidden;
+  border: 1px solid var(--account-border);
+  border-radius: 16px;
+  background: var(--account-surface);
+  box-shadow: 0 18px 50px rgba(15, 27, 45, 0.07);
+}
+
+.profile-card h1 {
+  margin: 0 0 7px;
+  color: var(--account-navy);
+  font: 700 33px/1.2 var(--account-heading);
+  letter-spacing: -0.025em;
+}
+
+.profile-subtitle {
+  margin: 0 0 17px;
+  color: var(--account-muted);
+  font-size: 15px;
+}
+
+.profile-role {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 0 24px;
+  padding: 7px 12px;
+  border: 1px solid #dbe2ec;
+  border-radius: 999px;
+  background: #eef1f6;
+  color: var(--account-navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.profile-card form input { margin-bottom: 14px; }
+
+.profile-card form h2 {
+  margin: 12px 0 2px;
+  padding-top: 19px;
+  border-top: 1px solid var(--account-border);
+  color: var(--account-navy);
+  font: 600 21px/1.3 var(--account-heading);
+}
+
+.profile-card .profile-hint {
+  margin: 0 0 9px;
+  color: var(--account-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.profile-card form button { align-self: flex-start; min-width: 160px; margin-top: 8px; }
+
+.profile-error,
+.profile-success {
+  margin: 5px 0 8px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.profile-error { border: 1px solid #e6b8ae; background: #fff0ed; color: #8b3528; }
+.profile-success { border: 1px solid #b5dcc8; background: #eaf8f0; color: #17653b; }
+
+.profile-card > p:not([class]) { color: var(--account-muted); line-height: 1.6; }
+
+.profile-card > a {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 11px 16px;
+  border-radius: 9px;
+  background: var(--account-navy);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.profile-card > a:hover { background: var(--account-navy-soft); color: white; }
+
+/* Existing Back to Dashboard button lives in App.jsx, outside ProfilePage. */
+#root:has(.profile-page) > button {
+  position: absolute;
+  top: 22px;
+  left: max(20px, calc((100vw - 660px) / 2));
+  z-index: 2;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid #c5ccd8;
+  border-radius: 9px;
+  background: white;
+  color: var(--account-navy);
+  font: 600 13px var(--account-font);
+  cursor: pointer;
+}
+#root:has(.profile-page) > button:hover { background: #eef1f6; }
+#root:has(.profile-page) > button:focus-visible { outline: 3px solid var(--account-accent); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .account-page { margin-top: 26px; padding: 35px 22px 26px; }
+  .profile-page { padding: 75px 14px 35px; }
+  .profile-card { padding: 32px 22px; }
+  .profile-card h1 { font-size: 29px; }
+  .profile-card form button { width: 100%; }
+}

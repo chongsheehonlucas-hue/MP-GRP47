@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-
+import "./AccountPages.css";
 function Login({ onGoSignup, onLoginSuccess }) {
 
   const [username, setUsername] = useState('')
@@ -51,7 +51,7 @@ function Login({ onGoSignup, onLoginSuccess }) {
   }
 
   return (
-    <div>
+    <div className="account-page login-page">
       <h1>Digital Forensics Case Preparation Tool</h1>
       <h2>Login</h2>
 
