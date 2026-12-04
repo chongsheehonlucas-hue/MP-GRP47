@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import "./ChatbotPage.css";
 
@@ -9,6 +8,7 @@ function ChatbotPage() {
   const [pendingMessage, setPendingMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [backNotice, setBackNotice] = useState(false);
 
   const bottomRef = useRef(null);
 
@@ -74,24 +74,55 @@ function ChatbotPage() {
     setPendingMessage("");
   }
 
+  function handleBackToDashboard() {
+    // The floating chatbot link opens this page in a separate tab.
+    // Closing it returns the user to their still-open dashboard tab.
+    if (window.opener && !window.opener.closed) {
+      window.opener.focus();
+    }
+    window.close();
+
+    // Browsers may prevent closing tabs opened through ordinary links.
+    // Do not navigate to "/": React login state may be lost on reload.
+    window.setTimeout(() => {
+      if (!window.closed) {
+        setBackNotice(true);
+      }
+    }, 200);
+  }
+
   return (
     <main className="chat-app">
       <section className="chat-container">
-
         <header className="chat-header">
           <div>
             <h1>Digital Forensics AI</h1>
             <p>Your AI-powered investigation assistant</p>
           </div>
 
-          <button
-            className="new-chat-btn"
-            type="button"
-            onClick={handleNewChat}
-            disabled={loading}
-          >
-            + New Chat
-          </button>
+          <div className="chat-header-actions">
+            <button
+              className="back-dashboard-btn"
+              type="button"
+              onClick={handleBackToDashboard}
+            >
+              ← Back to Dashboard
+            </button>
+
+            <button
+              className="new-chat-btn"
+              type="button"
+              onClick={handleNewChat}
+              disabled={loading}
+            >
+              + New Chat
+            </button>
+          </div>
+          {backNotice && (
+            <p className="chat-back-notice" role="status">
+              Your dashboard is still open in its original tab. Switch to that tab to return without logging in again.
+            </p>
+          )}
         </header>
 
         <div className="chat-modes">
@@ -101,7 +132,7 @@ function ChatbotPage() {
             onClick={() => setMode("qa")}
             disabled={loading}
           >
-            Forensics Q&A
+            Forensics Q&amp;A
           </button>
 
           <button
@@ -115,7 +146,6 @@ function ChatbotPage() {
         </div>
 
         <div className="chat-messages" role="log" aria-live="polite">
-
           {history.length === 0 && !pendingMessage && (
             <div className="chat-welcome">
               <h2>Welcome to your AI Forensics Assistant</h2>
@@ -127,35 +157,25 @@ function ChatbotPage() {
           )}
 
           {history.map((chat, index) => (
-            <div
-              key={index}
-              className={`chat-message ${chat.role}`}
-            >
+            <div key={index} className={`chat-message ${chat.role}`}>
               <span className="chat-sender">
                 {chat.role === "user" ? "You" : "AI Assistant"}
               </span>
-
-              <div className="chat-bubble">
-                {chat.content}
-              </div>
+              <div className="chat-bubble">{chat.content}</div>
             </div>
           ))}
 
           {pendingMessage && (
             <div className="chat-message user">
               <span className="chat-sender">You</span>
-              <div className="chat-bubble">
-                {pendingMessage}
-              </div>
+              <div className="chat-bubble">{pendingMessage}</div>
             </div>
           )}
 
           {loading && (
             <div className="chat-message assistant">
               <span className="chat-sender">AI Assistant</span>
-              <div className="chat-bubble">
-                Generating response...
-              </div>
+              <div className="chat-bubble">Generating response...</div>
             </div>
           )}
 
@@ -163,9 +183,7 @@ function ChatbotPage() {
         </div>
 
         {error && (
-          <p className="chat-error" role="alert">
-            {error}
-          </p>
+          <p className="chat-error" role="alert">{error}</p>
         )}
 
         <form className="chat-form" onSubmit={handleSubmit}>
@@ -189,19 +207,12 @@ function ChatbotPage() {
           />
 
           <div className="chat-form-footer">
-            <span>
-              Enter to send · Shift + Enter for a new line
-            </span>
-
-            <button
-              type="submit"
-              disabled={loading || !message.trim()}
-            >
+            <span>Enter to send · Shift + Enter for a new line</span>
+            <button type="submit" disabled={loading || !message.trim()}>
               {loading ? "Generating..." : "Send Message"}
             </button>
           </div>
         </form>
-
       </section>
     </main>
   );
