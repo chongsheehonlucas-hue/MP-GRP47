@@ -11,10 +11,10 @@ import { NOT_BUILT_YET } from "./data/links.js";
 
 function App() {
   // Login is the default page
-  const [page, setPage] = useState("learner");
+  const [page, setPage] = useState("login");
 
   // Store the logged-in user's information
-  const [user, setUser] = useState({ username: "tester", role: "learner" });
+  const [user, setUser] = useState(null);
 
   // Store completed learning modules/lessons
   const [completed, setCompleted] = useState([]);
