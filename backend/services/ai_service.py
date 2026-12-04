@@ -2,7 +2,7 @@ from ollama import chat
 from pydantic import BaseModel
 
 
-MODEL = "qwen3:4b-instruct"
+MODEL = "dr-ry/foundation-sec-8b-instruct-chat-GGUF"
 
 CYBERSECURITY_POLICY = """
 You are a cybersecurity and digital forensics educational assistant.

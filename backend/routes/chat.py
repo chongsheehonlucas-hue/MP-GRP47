@@ -1,4 +1,3 @@
-
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from typing import Literal
@@ -37,7 +36,7 @@ def ask_chatbot(data: ChatRequest):
             msg.model_dump() for msg in data.history
         ]
 
-        # Send the conversation to Qwen
+        # Send the conversation to AI
         answer = generate_ai_response(
             message=data.message,
             mode=data.mode,

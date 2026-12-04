@@ -6,6 +6,7 @@ HI GUYS
 These are the prerequisite packages try to install before running the website!
 Node.js v24.22.1-x64 LTS -> https://nodejs.org/en/download
 Python 26.4 -> https://www.python.org/downloads 
+Ollama AI Model: dr-ry/foundation-sec-8b-instruct-chat-GGUF
 
 run these commands for the first time if you havent:
 cd frontend
