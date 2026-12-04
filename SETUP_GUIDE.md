@@ -2,7 +2,7 @@
 
 **For clients using Windows 10/11, PowerShell, VS Code.**  
 **Project:** Digital Forensics Case Preparation & Readiness Tool  
-**Stack:** React + Vite, FastAPI + Python 3.15, SQLite, Ollama with `qwen3:4b-instruct`.
+**Stack:** React + Vite, FastAPI + Python 3.15, SQLite, Ollama with `dr-ry/foundation-sec-8b-instruct-chat-GGUF`.
 
 ## Quickest setup (recommended)
 
@@ -18,8 +18,9 @@
    - Run `pip install -r backend/requirements.txt` inside that environment.
    - Install the Ollama Python client if it isn't already present.
    - Create `backend/.env` with a strong random `SESSION_SECRET_KEY` if missing; preserve an existing nonempty key.
-   - Run `ollama pull qwen3:4b-instruct` (a **~2.5 GB** download).
-5. If the installer asks you to **restart VS Code or PowerShell**, close it, reopen it, and **double-click the launcher again**. Re-running the setup is supported and won't replace a valid existing session key.
+   - Run `ollama pull dr-ry/foundation-sec-8b-instruct-chat-GGUF` (a **~4.9 GB** download). This Ollama registry model includes the publisher-provided chat template; no manual Modelfile is needed.
+5. For your project maintainer: commit a compatible `backend/services/ai_service.py` with `MODEL = "dr-ry/foundation-sec-8b-instruct-chat-GGUF"` and have all Ollama chat calls use `model=MODEL`. Individual teammates should **not** need to edit backend code after cloning the updated repository.
+6. If the installer asks you to **restart VS Code or PowerShell**, close it, reopen it, and **double-click the launcher again**. Re-running the setup is supported and won't replace a valid existing session key.
 
 **Internet access and available storage are required for first-time downloads.** These local development tools are free to use. It does not install VS Code or Git, which are optional once the project folder is available.
 
@@ -27,10 +28,20 @@
 - Python 3.15: https://www.python.org/downloads/
 - Node.js: https://nodejs.org/en/download
 - Ollama: https://ollama.com/download/windows
-- Qwen model info: https://ollama.com/library/qwen3:4b-instruct
+- Foundation-Sec-8B model info: https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Instruct
 - Git (for cloning): https://git-scm.com/downloads
 - VS Code: https://code.visualstudio.com/
 - Windows Package Manager: https://learn.microsoft.com/windows/package-manager/winget/
+
+## Check the model (optional first-run test)
+
+After setup, run `ollama list` and verify the model appears. Test it directly with:
+
+```powershell
+ollama run dr-ry/foundation-sec-8b-instruct-chat-GGUF "Explain chain of custody in digital forensics in two sentences."
+```
+
+A successful installation only verifies that model files downloaded; **test that it responds normally**, without repeating fake conversation markers, before trying the website. This version is from a community Ollama publisher, rather than the original Foundation AI publisher.
 
 ## Start the website after installation
 
@@ -89,7 +100,7 @@ Copy the output into `backend/.env` as `SESSION_SECRET_KEY=<generated secret>`. 
 4. Downloading the AI model:
 
 ```powershell
-ollama pull qwen3:4b-instruct
+ollama pull dr-ry/foundation-sec-8b-instruct-chat-GGUF
 ollama list
 ```
 
@@ -103,7 +114,8 @@ ollama list
 - **`pip install` fails while building PyYAML:** Some packages lack a compatible prebuilt wheel for Python 3.15 and need Microsoft C++ Build Tools. Don't blindly edit shared `requirements.txt`; ask the project maintainer whether to install the build tools or remove unused optional dependencies.
 - **`npm ci` fails with missing Rolldown native binding:** Confirm Node.js is compatible, delete `frontend/node_modules` and rerun `npm.cmd ci --include=optional`.
 - **A virtual environment copied from another folder isn't working:** Delete **only** `backend/.venv`, recreate it with `py -3.15 -m venv .venv`, and reinstall packages.
-- **PC performance:** The Qwen model runs locally; 16 GB RAM is a reasonable starting point, but slower systems may take longer to generate replies.
+- **Chatbot keeps loading:** Test `ollama run dr-ry/foundation-sec-8b-instruct-chat-GGUF` first. If it works in the terminal but not the website, check the FastAPI logs and the `ai_service.py` topic classifier (which requests JSON and can make a second model call).
+- **PC performance:** The Foundation-Sec-8B model runs locally; 16 GB RAM is a reasonable starting point, but slower systems may take longer to generate replies.
 
 ## Security and team notes
 
@@ -113,3 +125,5 @@ ollama list
 - The `.cmd` launcher uses an **execution-policy override for its own PowerShell process only**; it does not change your PC's permanent PowerShell execution policy. Inspect the script before running it, especially if shared outside your group.
 - This installs an **Ollama local development setup**, not a publicly hosted AI server. Other users need their own Ollama model or a group-hosted service to query the AI.
 
+
+**Why this version?** The previous `hf.co/2p8xx/...` quantization produced repeated chat-role markers in testing. This setup instead selects an Ollama-library community package whose publisher says a compatible chat template is included. The model still requires a real first-run functional test; this script does not guarantee behavior on every PC. Source: https://ollama.com/dr-ry/foundation-sec-8b-instruct-chat-GGUF

@@ -1,8 +1,8 @@
-
+﻿
 
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Model = 'qwen3:4b-instruct'
+$Model = 'dr-ry/foundation-sec-8b-instruct-chat-GGUF'
 
 function Show-Step([string]$Message) {
     Write-Host "`n==> $Message" -ForegroundColor Cyan
@@ -39,8 +39,9 @@ function Install-WithWinget([string]$Name, [string]$PackageId, [string]$Download
 function Has-Python315 {
     if (-not (Command-Exists 'py')) { return $false }
     try {
-        $result = & py -3.15 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")' 2>$null
-        return ($LASTEXITCODE -eq 0 -and "$result".Trim() -eq '3.15')
+        # --version avoids quoting issues when PowerShell passes Python -c arguments.
+        $result = & py -3.15 --version 2>$null
+        return ($LASTEXITCODE -eq 0 -and "$result".Trim() -match '^Python 3\.15(\.|$)')
     } catch {
         return $false
     }
@@ -155,8 +156,8 @@ try {
         & py -3.15 -m venv (Join-Path $backend '.venv')
         if ($LASTEXITCODE -ne 0) { throw 'Could not create backend/.venv.' }
     }
-    $venvVersion = & $venvPython -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")'
-    if ($LASTEXITCODE -ne 0 -or "$venvVersion".Trim() -ne '3.15') {
+    $venvVersion = & $venvPython --version
+    if ($LASTEXITCODE -ne 0 -or "$venvVersion".Trim() -notmatch '^Python 3\.15(\.|$)') {
         throw 'Existing backend/.venv is broken or uses another Python version. Delete backend/.venv (only), then rerun setup.'
     }
     & $venvPython -m pip install -r (Join-Path $backend 'requirements.txt')
@@ -205,10 +206,19 @@ try {
         Write-Warning 'Keep backend/.env out of GitHub.'
     }
 
-    Show-Step '6/6: Download Qwen model (about 2.5 GB)'
+    Show-Step '6/6: Download preconfigured Foundation-Sec-8B-Instruct model (about 4.9 GB)'
     Ensure-OllamaServer $ollamaExe
     & $ollamaExe pull $Model
     if ($LASTEXITCODE -ne 0) { throw "Could not download $Model. Check internet/disk space and rerun setup." }
+
+    # The installer does not silently rewrite application source files.
+    $aiService = Join-Path $backend 'services\ai_service.py'
+    if (Test-Path $aiService) {
+        $aiSource = Get-Content $aiService -Raw
+        if ($aiSource -notmatch [regex]::Escape($Model)) {
+            Write-Warning "AI model downloaded, but backend/services/ai_service.py does not appear to reference $Model. Update the MODEL constant and classifier to use the same model before testing the website."
+        }
+    }
 
     Write-Host "`n==============================================" -ForegroundColor Green
     Write-Host 'SETUP COMPLETE' -ForegroundColor Green
