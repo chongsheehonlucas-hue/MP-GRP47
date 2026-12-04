@@ -236,3 +236,8 @@ __pycache__/
 # System files
 .DS_Store
 
+# Local SQLite database
+backend/forensics.db
+backend/forensics.db-journal
+backend/forensics.db-wal
+backend/forensics.db-shm

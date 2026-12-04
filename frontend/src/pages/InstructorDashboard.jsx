@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import '../styles/tokens.css'
 import '../styles/dashboard.css'
 import Header from '../components/Header.jsx'
+import ChatbotBubble from '../components/ChatbotBubble.jsx'
 import StepStrip from '../components/StepStrip.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
 import Icon from '../components/Icon.jsx'
@@ -368,6 +369,8 @@ function InstructorDashboard({ userName, onLogout, onOpenStudentAnalysis, onOpen
           <ClassOverview classResults={classResults} onOpenStudentAnalysis={onOpenStudentAnalysis} />
         )}
       </main>
+
+      <ChatbotBubble />
     </div>
   )
 }

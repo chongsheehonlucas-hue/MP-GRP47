@@ -1,6 +1,6 @@
 from ollama import chat
 
-MODEL = "qwen3:4b-instruct"
+MODEL = "dr-ry/foundation-sec-8b-instruct-chat-GGUF"
 
 question = input("Ask your Digital Forensics AI: ")
 
