@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-
+import "./AccountPages.css";
 function Signup({ onGoLogin }) {
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
@@ -65,7 +65,7 @@ function Signup({ onGoLogin }) {
   }
 
   return (
-    <div>
+    <div className="account-page signup-page">
       <h1>Create an Account</h1>
       <h2>Digital Forensics Learning Tool</h2>
 {/* Function call */}

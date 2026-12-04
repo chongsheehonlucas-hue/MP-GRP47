@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import "./AccountPages.css";
 
 function ProfilePage() {
     const [profile, setProfile] = useState(null);
