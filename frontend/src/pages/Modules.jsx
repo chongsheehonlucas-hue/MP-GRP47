@@ -3,6 +3,7 @@ import { Link, navigate, usePath } from '../router'
 import { modules } from '../data/modules'
 import '../styles/theme.css'
 import './Modules.css'
+import Header from '../components/Header.jsx'
 
 // Shows one piece of lesson material: a video, slides, or a downloadable file.
 // PDFs and external embed links (e.g. Google Slides) can be shown in the page
@@ -24,7 +25,7 @@ function Material({ item }) {
 
       {item.type === 'file' && (
           <a className="btn" href={src} download>
-            Download {item.title || 'file'}
+            Download {'file'}
           </a>
       )}
     </figure>
@@ -123,7 +124,7 @@ function GatedCheck({ questions, startUnlocked }) {
 //   onToggleComplete  called with a lesson id (use it to save progress to the backend)
 //   onBack            if given, a "Home" button is shown that calls it
 // Address looks like /modules/<moduleId>/<lessonId>
-function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onBack }) {
+function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onBack, headerProps }) {
   const [, , moduleId, lessonId] = usePath().split('/')
 
   const [localCompleted, setLocalCompleted] = useState([])
@@ -168,6 +169,7 @@ function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onB
 
   return (
     <div className="app">
+      {headerProps && <Header {...headerProps} />}
       <main className="page lesson-page">
         <div className="lesson-bar">
           {onBack ? (

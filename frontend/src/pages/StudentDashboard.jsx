@@ -11,6 +11,10 @@ import Icon from '../components/Icon.jsx'
 import { MODULES, CASES } from '../data/courseContent.js'
 import { STUDENT_SAMPLE } from '../data/studentSample.js'
 import { NOT_BUILT_YET } from '../data/links.js'
+import { Link } from '../router'
+
+//page ids for each module present in data/modules.js
+const MODULE_PAGE_IDS = ['legal', 'scoping', 'risk', 'equipment']
 
 /* ---------- Calculations ---------- */
 
@@ -32,7 +36,7 @@ function getNextModuleId(subModulesDone) {
 
 /* ---------- One module card ---------- */
 
-function ModuleCard({ module, done, isNext }) {
+function ModuleCard({ module, done, isNext, pagePath }) {
   const percent = getModulePercent(module, done)
   const isComplete = done === module.subModuleCount
   const isNotStarted = done === 0
@@ -99,10 +103,10 @@ function ModuleCard({ module, done, isNext }) {
         <ProgressBar percent={percent} label={module.title + ' progress'} />
 
         <div className="card__actions">
-          <a className={buttonClass} href={NOT_BUILT_YET} aria-label={buttonLabel + ' ' + module.title}>
+          <Link className={buttonClass} to={pagePath} aria-label={buttonLabel + ' ' + module.title}>
             {buttonLabel}
             {isNext && <Icon name="arrowRight" size={18} />}
-          </a>
+          </Link>
         </div>
       </div>
     </article>
@@ -231,12 +235,13 @@ function StudentDashboard({ userName, onLogout, onOpenProfile  }) {
               </div>
 
               <div className="card-grid">
-                {MODULES.map((module) => (
+                {MODULES.map((module, index) => (
                   <ModuleCard
                     key={module.id}
                     module={module}
                     done={student.subModulesDone[module.id]}
                     isNext={module.id === nextModuleId}
+                    pagePath={'/modules/' + MODULE_PAGE_IDS[index]}
                   />
                 ))}
               </div>
