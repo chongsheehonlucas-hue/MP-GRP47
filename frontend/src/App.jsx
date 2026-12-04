@@ -5,10 +5,9 @@ import ProfilePage from "./pages/ProfilePage.jsx";
 import InstructorAnalysis from "./pages/instructors_analysis.jsx";
 import StudentDashboard from "./pages/StudentDashboard.jsx";
 import InstructorDashboard from "./pages/InstructorDashboard.jsx";
-
-// Learning Modules feature
 import Modules from "./pages/Modules.jsx";
 import { navigate, usePath } from "./router";
+import { NOT_BUILT_YET } from "./data/links.js";
 
 function App() {
   // Login is the default page
@@ -96,7 +95,16 @@ function App() {
       console.error("Logout failed:", error);
     }
   }
-
+  const headerProps = user && {
+    searchPlaceholder: "Search modules, topics or cases",
+    menuLinks: [
+      { label: "Quiz history", href: NOT_BUILT_YET, isCurrent: false },
+    ],
+    userName: user.username,
+    roleLabel: user.role === "instructor" ? "Instructor" : "Student",
+    onLogout: handleLogout,
+    onOpenProfile: openProfile,
+  };
   return (
     <>
       {/* Login Page */}
@@ -150,6 +158,7 @@ function App() {
           completed={completed}
           onToggleComplete={toggleComplete}
           onBack={goToDashboard}
+          headerProps={headerProps}
         />
       )}
 

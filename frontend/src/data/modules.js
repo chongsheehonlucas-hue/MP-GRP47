@@ -63,13 +63,14 @@ export const modules = [
     submodules: [
       { id: 'scoping-objectives', title: 'Defining Objectives of the Investigation', content: 'Written content here.', 
         materials:[
-          { type: 'file', title: 'this_is_a_test_slides', src: '/media/This-is-a-test.pptx' },
-          { type: 'slides', title: '2.0 Defining Objectives of Investigation', src: '/media/2.0 Defining Objective-Teaching Material.pdf' },
+          { type: 'file', title: 'Download the slides', src: '/media/scoping/2.0 Defining Objective-Teaching Material.pdf' },
+          { type: 'slides', title: '2.0 Defining Objectives of Investigation', src: '/media/scoping/2.0 Defining Objective-Teaching Material.pdf' },
         ],
         check: sampleCheck },
       { id: 'scoping-policies', title: 'Alignment of Legal and Policies', content: 'Written content here.', 
         materials:[
-          { type: 'video', title: 'this_is_a_test_slides', src: '/media/testcat.mp4' },
+          { type: 'file', title: 'Download the slides', src: '/media/scoping/2.1 Alignment of Legal and Policies.pdf' },
+          { type: 'slides', title: '2.1 Alignment of Legal and Policies', src: '/media/scoping/2.1 Alignment of Legal and Policies.pdf' },
         ],
         check: sampleCheck },
       { id: 'scoping-sources', title: 'Identifying Different Sources of Evidence', content: 'Written content here.', check: sampleCheck },
