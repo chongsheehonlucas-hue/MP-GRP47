@@ -3,7 +3,7 @@
 // Module results, student numbers and the Needs attention list come from the database (instructorApi.js).
 // Case scenarios and AI reports still use sample data (instructorSample.js), because their tables don't exist yet.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import '../styles/tokens.css'
 import '../styles/dashboard.css'
 import Header from '../components/Header.jsx'
@@ -319,6 +319,7 @@ function InstructorDashboard({ userName, onLogout, onOpenStudentAnalysis, onOpen
   const [classResults, setClassResults] = useState(null)
   // An error message if the results couldn't be loaded. '' means no error.
   const [loadError, setLoadError] = useState('')
+  const logoutDialog = useRef(null) // Reference the logout confirmation popup.
 
   // useEffect runs this once, after the page first appears: ask the backend for the class results.
   // When the answer arrives, saving it with setClassResults makes React redraw the page with the numbers.
@@ -343,7 +344,7 @@ function InstructorDashboard({ userName, onLogout, onOpenStudentAnalysis, onOpen
         menuLinks={menuLinks}
         userName={displayName}
         roleLabel="Instructor"
-        onLogout={onLogout}
+        onLogout={() => logoutDialog.current.showModal()}
         onOpenProfile={onOpenProfile}
       />
 
@@ -371,6 +372,39 @@ function InstructorDashboard({ userName, onLogout, onOpenStudentAnalysis, onOpen
       </main>
 
       <ChatbotBubble />
+
+      {/* Shared logout confirmation popup */}
+      <dialog
+        ref={logoutDialog}
+        className="logout-dialog"
+        aria-labelledby="logout-title"
+        aria-describedby="logout-description"
+      >
+        <h2 id="logout-title">Log out?</h2>
+
+        <p id="logout-description">
+          Are you sure you want to log out of your account?
+        </p>
+
+        <div className="logout-actions">
+          <button
+            type="button"
+            className="btn btn--secondary"
+            autoFocus
+            onClick={() => logoutDialog.current.close()}
+          >
+            No, stay here
+          </button>
+
+          <button
+            type="button"
+            className="btn btn--primary"
+            onClick={onLogout}
+          >
+            Yes, log out
+          </button>
+        </div>
+      </dialog>
     </div>
   )
 }
