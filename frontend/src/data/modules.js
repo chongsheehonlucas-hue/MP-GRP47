@@ -66,7 +66,28 @@ export const modules = [
           { type: 'file', title: 'Download the slides', src: '/media/scoping/2.0 Defining Objective-Teaching Material.pdf' },
           { type: 'slides', title: '2.0 Defining Objectives of Investigation', src: '/media/scoping/2.0 Defining Objective-Teaching Material.pdf' },
         ],
-        check: sampleCheck },
+        check: [{
+            question: 'this is for testing',
+            options: [
+              'this is correct',
+              'this is wrong',
+              'this is wrong',
+            ],
+            answer: 0,
+            explanation: 'this is a test',
+          },
+          {
+            question: 'this is for testing 2',
+            options: [
+              'this is wrong',
+              'this is correct',
+              'this is wrong',
+            ],
+            answer: 1,
+            explanation: 'this is a test',
+          },
+        ], 
+      },
       { id: 'scoping-policies', title: 'Alignment of Legal and Policies', content: 'Written content here.', 
         materials:[
           { type: 'file', title: 'Download the slides', src: '/media/scoping/2.1 Alignment of Legal and Policies.pdf' },
