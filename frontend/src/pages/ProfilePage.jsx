@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./AccountPages.css";
 
-function ProfilePage() {
+function ProfilePage({ onSaved }) {
     const [profile, setProfile] = useState(null);
 
     const [username, setUsername] = useState("");
@@ -9,12 +9,34 @@ function ProfilePage() {
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
-
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
-    const [loggedOut, setLoggedOut] = useState(false);
+    const [saveResult, setSaveResult] = useState(null);
+    const [secondsLeft, setSecondsLeft] = useState(5);
+    const savedDialog = useRef(null);
+    // Show the saved popup, then navigate to main dashboard after five seconds.
+    useEffect(() => {
+        if (!saveResult) return;
+        const dialog = savedDialog.current;
+        dialog.showModal();
+        setSecondsLeft(5);
+
+        const countdown = setInterval(() => {
+            setSecondsLeft(seconds => Math.max(seconds - 1, 0));
+        }, 1000);
+
+        const redirect = setTimeout(() => {
+            onSaved(saveResult.user, saveResult.requires_login);
+        }, 5000);
+
+        return () => {
+        clearInterval(countdown);
+        clearTimeout(redirect);
+        dialog.close();
+        };
+    }, [saveResult, onSaved]);
 
     // Retrieve the user's profile when the page opens
     useEffect(() => {
@@ -96,11 +118,8 @@ function ProfilePage() {
             setCurrentPassword("");
             setNewPassword("");
             setConfirmPassword("");
-            setMessage(data.message);
-
-            if (data.requires_login) {
-                setLoggedOut(true);
-            }
+            setMessage("");
+            setSaveResult(data);
 
         } catch (err) {
             setError(err.message);
@@ -111,18 +130,6 @@ function ProfilePage() {
 
     if (loading) {
         return <main className="profile-page">Loading profile...</main>;
-    }
-
-    if (loggedOut) {
-        return (
-            <main className="profile-page">
-                <section className="profile-card">
-                    <h1>Password Updated</h1>
-                    <p>{message}</p>
-                    <a href="/">Return to Login</a>
-                </section>
-            </main>
-        );
     }
 
     if (!profile) {
@@ -224,11 +231,40 @@ function ProfilePage() {
                         </p>
                     )}
 
-                    <button type="submit" disabled={saving}>
+                    <button type="submit" disabled={saving || Boolean(saveResult)}>
                         {saving ? "Saving..." : "Save Changes"}
                     </button>
 
                 </form>
+                <dialog
+                    ref={savedDialog}
+                    className="profile-saved-dialog"
+                    aria-labelledby="profile-saved-title"
+                    aria-describedby="profile-saved-description"
+                    onCancel={() => setSaveResult(null)}
+                >
+                    <h2 id="profile-saved-title">
+                        Changes saved!
+                    </h2>
+
+                    <p id="profile-saved-description" aria-live="polite">
+                        {saveResult?.requires_login
+                            ? `Your password was updated. Redirecting to login in ${secondsLeft} seconds.`
+                            : `Your profile was updated. Redirecting to your homepage in ${secondsLeft} seconds.`}
+                    </p>
+
+                    <button
+                        type="button"
+                        autoFocus
+                        onClick={() =>
+                            onSaved(saveResult.user, saveResult.requires_login)
+                        }
+                    >
+                        {saveResult?.requires_login
+                            ? "Go to login now"
+                            : "Go to homepage now"}
+                    </button>
+                </dialog>
             </section>
         </main>
     );
