@@ -128,7 +128,6 @@ function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onB
   const [, , moduleId, lessonId] = usePath().split('/')
 
   const [localCompleted, setLocalCompleted] = useState([])
-  const [menuOpen, setMenuOpen] = useState(false)
 
   const completed = completedProp ?? localCompleted
   const onToggleComplete =
@@ -143,7 +142,6 @@ function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onB
   // Scroll to the top and close the mobile menu whenever the page changes
   useEffect(() => {
     window.scrollTo({ top: 0 })
-    setMenuOpen(false)
   }, [moduleId, lessonId])
 
   // Unknown module in the address → go to the first module
@@ -179,19 +177,10 @@ function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onB
           ) : (
             <span />
           )}
-          <button
-            type="button"
-            className="btn menu-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="module-sidebar"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            Lessons
-          </button>
         </div>
 
         <div className="lesson-layout">
-          <nav id="module-sidebar" className={`card sidebar ${menuOpen ? 'open' : ''}`} aria-label={`${current.title} lessons`}>
+          <nav id="module-sidebar" className="card sidebar" aria-label={`${current.title} lessons`}>
             <p className="label">Module {moduleNo}</p>
             <h2 className="sidebar-title">{current.title}</h2>
 
