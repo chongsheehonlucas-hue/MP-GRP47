@@ -328,7 +328,7 @@ body:has(.profile-page) {
   overflow-y: auto;
   padding: 28px;
   border: 1px solid var(--account-border);
-  border-top: 5px solid var(--account-accent);
+  border-top: none;
   border-radius: 14px;
   background: var(--account-surface);
   color: var(--account-navy);
@@ -373,7 +373,7 @@ body:has(.profile-page) {
   overflow-y: auto;
   padding: 28px;
   border: 1px solid var(--account-border);
-  border-top: 5px solid var(--account-accent);
+  border-top: none;
   border-radius: 14px;
   background: var(--account-surface);
   color: var(--account-navy);
@@ -408,4 +408,26 @@ body:has(.profile-page) {
 
 .profile-card .profile-saved-dialog button:hover {
   background: var(--account-navy-soft);
+}
+
+.signup-success-dialog::before,
+.profile-saved-dialog::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  border-radius: 14px 14px 0 0;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--account-accent) 0 13px,
+    var(--account-navy) 13px 26px
+  );
+  pointer-events: none;
+}
+
+.account-page .signup-success-dialog button:focus-visible,
+.profile-card .profile-saved-dialog button:focus-visible {
+  outline: none;
 }
