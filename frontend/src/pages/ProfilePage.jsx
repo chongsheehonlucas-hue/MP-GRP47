@@ -73,6 +73,20 @@ function ProfilePage({ onSaved }) {
     async function handleSubmit(event) {
         event.preventDefault();
 
+        setError("");
+        setMessage("");
+
+        const usernameChanged = username.trim() !== profile.username;
+        const emailChanged = email.trim() !== profile.email;
+        const passwordChanged = newPassword.length > 0;
+
+        if (!usernameChanged && !emailChanged && !passwordChanged) {
+            setError(
+                "Please change your username, email or password before saving."
+            );
+            return;
+        }
+
         if (newPassword !== confirmPassword) {
             setError("New passwords do not match.");
             return;
