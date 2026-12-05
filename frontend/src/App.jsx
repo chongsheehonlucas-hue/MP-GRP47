@@ -105,6 +105,25 @@ function App() {
     onLogout: handleLogout,
     onOpenProfile: openProfile,
   };
+  function handleProfileSaved(updatedUser, requiresLogin) {
+    navigate("/");
+
+    if (requiresLogin) {
+        setUser(null);
+        setCompleted([]);
+        setPage("login");
+        return;
+    }
+
+    setUser(updatedUser);
+
+    setPage(
+        updatedUser.role === "instructor"
+            ? "instructor"
+            : "learner"
+    );
+}
+
   return (
     <>
       {/* Login Page */}
@@ -172,7 +191,7 @@ function App() {
             Back to Dashboard
           </button>
 
-          <ProfilePage />
+          <ProfilePage onSaved={handleProfileSaved} />
         </>
       )}
     </>

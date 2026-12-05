@@ -9,17 +9,26 @@ function Signup({ onGoLogin }) {
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
   const [accountCreated, setAccountCreated] = useState(false)
+  const [secondsLeft, setSecondsLeft] = useState(5)
   const successDialog = useRef(null)
 
   useEffect(() => {
     if (!accountCreated) return
     const dialog = successDialog.current
     dialog.showModal()
-    const timer = setTimeout(() => {
+    setSecondsLeft(5)
+
+    const countdown = setInterval(() => {
+    setSecondsLeft(seconds => Math.max(seconds - 1, 0))
+  }, 1000)
+
+    const redirect = setTimeout(() => {
       onGoLogin()
     }, 5000)
+
     return () => {
-      clearTimeout(timer)
+      clearInterval(countdown)
+      clearTimeout(redirect)
       dialog.close()
     }
   }, [accountCreated, onGoLogin])
@@ -157,14 +166,14 @@ function Signup({ onGoLogin }) {
         aria-describedby="signup-success-description"
         onCancel={() => setAccountCreated(false)}
       >
-        
+
         <h2 id="signup-success-title">
           Account created!
         </h2>
 
-        <p id="signup-success-description">
-          Redirecting back to the login page in 5 seconds.
-          You can now log in using your new account.
+        <p id="signup-success-description" aria-live="polite">
+          Your account was created successfully.
+          Redirecting back to the login page in {secondsLeft} seconds.
         </p>
 
         <button
