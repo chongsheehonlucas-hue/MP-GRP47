@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import "./AccountPages.css";
 function Signup({ onGoLogin }) {
   const [username, setUsername] = useState('')
@@ -8,6 +8,21 @@ function Signup({ onGoLogin }) {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
+  const [accountCreated, setAccountCreated] = useState(false)
+  const successDialog = useRef(null)
+
+  useEffect(() => {
+    if (!accountCreated) return
+    const dialog = successDialog.current
+    dialog.showModal()
+    const timer = setTimeout(() => {
+      onGoLogin()
+    }, 5000)
+    return () => {
+      clearTimeout(timer)
+      dialog.close()
+    }
+  }, [accountCreated, onGoLogin])
 
   async function handleSignup(event) {
     event.preventDefault()
@@ -55,6 +70,7 @@ function Signup({ onGoLogin }) {
       setMessage(data.message)
       setPassword('')
       setConfirmPassword('')
+      setAccountCreated(true)
 
     } catch {
       setMessage('Cannot connect to the server.')
@@ -123,7 +139,7 @@ function Signup({ onGoLogin }) {
           />
         </div>
 
-        <button type="submit" disabled={loading}>
+        <button type="submit" disabled={loading || accountCreated}>
           {loading ? 'Creating Account...' : 'Create Account'}
         </button>
       </form>
@@ -133,6 +149,32 @@ function Signup({ onGoLogin }) {
       <button type="button" onClick={onGoLogin}>
         Back to Login
       </button>
+      
+      <dialog
+        ref={successDialog}
+        className="signup-success-dialog"
+        aria-labelledby="signup-success-title"
+        aria-describedby="signup-success-description"
+        onCancel={() => setAccountCreated(false)}
+      >
+        
+        <h2 id="signup-success-title">
+          Account created!
+        </h2>
+
+        <p id="signup-success-description">
+          Redirecting back to the login page in 5 seconds.
+          You can now log in using your new account.
+        </p>
+
+        <button
+          type="button"
+          autoFocus
+          onClick={onGoLogin}
+        >
+          Go to login now
+        </button>
+      </dialog>
     </div>
   )
 }
