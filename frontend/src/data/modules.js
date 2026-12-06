@@ -121,10 +121,67 @@ export const modules = [
     area: 'risk_volatility',
     summary: 'placeholder.',
     submodules: [
-      { id: 'risk-volatility', title: 'Identifying Volatile Evidence', content: 'Written content here.', check: sampleCheck },
-      { id: 'risk-types', title: 'Types of Digital Evidence and Their Volatility', content: 'Written content here.', check: sampleCheck },
-      { id: 'risk-evidence', title: 'Accessing Evidence Collection Risks', content: 'Written content here.', check: sampleCheck },
+      // 3.0 Introduction to Evidence Volatility
+      { id: 'risk-volatility', title: 'Identifying Volatile Evidence', content: 'Evidence volatility describes how quickly digital evidence can change or disappear. Volatile evidence, such as RAM contents, may be lost when power is removed. Stored files generally remain but can still be altered or deleted. Understanding volatility helps investigators identify evidence that needs urgent attention.', 
+        materials: [
+          { type: 'file', title: 'Download the slides', src: '/media/risk/Submodule [3.0 Introduction to Evidence Volatility].pdf' },
+          { type: 'slides', title: 'Introduction to Evidence Volatility', src: '/media/risk/Submodule [3.0 Introduction to Evidence Volatility].pdf' },
+        ],
+        check: [{
+          question: 'What does evidence volatility refer to?',
+          options: [
+            'How quickly digital evidence can change or disappear.',
+            'The amount of storage space evidence occupies.',
+            'How difficult evidence is to understand.',
+          ],
+          answer: 0,
+          explanation: 'Volatility describes how easily evidence can change or disappear. Highly volatile evidence may be lost quickly, such as RAM contents when power is removed.',
+        },
+      ],
+    },
+
+      // 3.1 Types of Digital Evidence and Their Volatility
+      { id: 'risk-types', title: 'Types of Digital Evidence and Their Volatility', content: 'Digital evidence includes CPU registers and cache, RAM, network information, temporary files, system logs and stored files. Each source has different risks of change or loss. Investigators use volatility, relevance and system conditions to guide collection priorities.', 
+        materials: [
+          { type: 'file', title: 'Download the slides', src: '/media/risk/pdf-Submodule 3.1 [Types of Digital Evidence and Their Volatility].pdf' },
+          { type: 'slides', title: 'Types of Digital Evidence and Their Volatility' , src: 'https://view.genially.com/6b101a68ce353d4dbb988631' },
+        ],
+        check: [{
+          question: 'Which evidence is normally lost when a computer loses power?',
+          options: [
+            'A document saved on a hard drive.',
+            'The contents of RAM.',
+            'Files stored on an unplugged USB drive.',
+          ],
+          answer: 1,
+          explanation: 'RAM requires power to retain its contents. Saved files on persistent storage generally remain after power loss, although they can still be altered or deleted.',
+        },
+      ],
+    },
+
+      // 3.2 Accessing Evidence Collection Risks
+      { id: 'risk-evidence', title: 'Accessing Evidence Collection Risks', content: 'Collecting digital evidence can introduce risks such as alteration, loss, contamination or incomplete acquisition. Investigators assess these risks by considering the evidence’s importance, device conditions and collection methods. Appropriate tools, documentation and integrity checks help reduce these risks.', 
+        materials: [
+          { type: 'file', title: 'Download the slides', src: '/media/risk/Submodule [3.2 Accessing Evidence Collection Risks].pdf' },
+          { type: 'slides', title: 'Accessing Evidence Collection Risks', src: '/media/risk/Submodule [3.2 Accessing Evidence Collection Risks].pdf' },
+        ],
+        check: [{
+          question: 'Why should an investigator assess the risks before shutting down a running computer?' ,
+          options: [
+            'Shutting down always deletes every file on the computer.',
+            'Leaving the computer running guarantees that evidence stays unchanged.',
+            'Shutting down may destroy volatile evidence, while leaving it running can also allow evidence to change.',
+          ],
+          answer: 2,
+          explanation: 'Both actions can affect evidence. Power loss normally removes RAM contents, while a running system may continue modifying files and logs. The investigator must consider the circumstances and follow authorised procedures.',
+        },
+      ],
+    },
+
+      // 3.3 Evidence Collection Proritization
       { id: 'risk-proritization', title: 'Evidence Collection Proritization', content: 'Written content here.', check: sampleCheck },
+
+      // 3.4 Knowledge Check
       { id: 'risk-quiz', title: 'Knowledge check', type: 'quiz' },
     ],
   },
