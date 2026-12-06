@@ -13,6 +13,7 @@ import { MODULES, CASES } from '../data/courseContent.js'
 import { STUDENT_SAMPLE } from '../data/studentSample.js'
 import { NOT_BUILT_YET } from '../data/links.js'
 import { Link } from '../router'
+import { useRef } from 'react'
 
 //page ids for each module present in data/modules.js
 const MODULE_PAGE_IDS = ['legal', 'scoping', 'risk', 'equipment']
@@ -150,6 +151,7 @@ function CaseCard({ caseItem }) {
 function StudentDashboard({ userName, onLogout, onOpenProfile  }) {
   const student = STUDENT_SAMPLE
   const displayName = userName || student.name // use the real name if we have one
+  const logoutDialog = useRef(null) // Reference the logout confirmation popup.
 
   // Work out the numbers shown on the page
   let modulesDone = 0
@@ -196,7 +198,7 @@ function StudentDashboard({ userName, onLogout, onOpenProfile  }) {
         menuLinks={menuLinks}
         userName={displayName}
         roleLabel="Student"
-        onLogout={onLogout}
+        onLogout={() => logoutDialog.current.showModal()}
         onOpenProfile={onOpenProfile}
       />
 
@@ -329,7 +331,42 @@ function StudentDashboard({ userName, onLogout, onOpenProfile  }) {
       </main>
 
       <ChatbotBubble />
+
+      {/*Confirmation before logging out. */}
+      <dialog
+        ref={logoutDialog}
+        className="logout-dialog"
+        aria-labelledby="logout-title"
+        aria-describedby="logout-description"
+      >
+        <h2 id="logout-title">
+          Log out?
+        </h2>
+
+        <p id="logout-description">
+          Are you sure you want to log out of your account?
+        </p>
+
+        <div className="logout-actions">
+          <button
+            type="button"
+            className="btn btn--secondary"
+            autoFocus
+            onClick={() => logoutDialog.current.close()}
+          >
+            No, stay here
+          </button>
+
+          <button
+            type="button"
+            className="btn btn--primary"
+            onClick={onLogout}
+          >
+            Yes, log out
+          </button>
     </div>
+  </dialog>
+</div>
   )
 }
 
