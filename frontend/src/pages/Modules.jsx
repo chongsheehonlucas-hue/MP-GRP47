@@ -35,9 +35,17 @@ function Material({ item }) {
 // Small multiple-choice check shown at the bottom of a lesson.
 // Answers are checked in the browser for now; move this to the backend later so the
 // right answers aren't visible in the page code.
-function QuickCheck({ questions }) {
+function QuickCheck({ questions, onPass }) {
   const [picked, setPicked] = useState({})   // question number → chosen option number
   const [checked, setChecked] = useState({}) // question number → true after "Check answer"
+
+  // True once every question has been checked and answered correctly
+  const allRight = questions.every((q, qi) => checked[qi] && picked[qi] === q.answer)
+
+  // Tell the page the lesson is passed (it marks the lesson complete)
+  useEffect(() => {
+    if (allRight) onPass?.()
+  }, [allRight]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function choose(qi, oi) {
     setPicked({ ...picked, [qi]: oi })
@@ -97,28 +105,42 @@ function QuickCheck({ questions }) {
   )
 }
 
-// Hides the quick check until the learner says they've finished the lesson material.
-// Starts open if the lesson is already marked complete.
-function GatedCheck({ questions, startUnlocked }) {
-  const [unlocked, setUnlocked] = useState(startUnlocked)
+// How long a learner must spend on a lesson before its quick check unlocks
+const LOCK_SECONDS = 5
+const lessonStartTimes = {}
 
-  if (unlocked) return <QuickCheck questions={questions} />
+// Hides the quick check until LOCK_SECONDS have passed since the lesson was opened.
+// Starts open if the lesson is already complete.
+function GatedCheck({ lessonId, questions, startUnlocked, onPass }) {
+  const [startedAt] = useState(() => Date.now())
+  const [now, setNow] = useState(Date.now())
+
+  const secondsLeft = Math.max(0, LOCK_SECONDS - Math.floor((now - startedAt) / 1000))
+  const unlocked = startUnlocked || secondsLeft === 0
+
+  // Tick once a second while locked
+  useEffect(() => {
+    if (unlocked) return
+    const timer = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(timer)
+  }, [unlocked])
+
+  if (unlocked) return <QuickCheck questions={questions} onPass={onPass} />
+
+  const minutes = Math.floor(secondsLeft / 60)
+  const seconds = String(secondsLeft % 60).padStart(2, '0')
 
   return (
     <section className="check check-locked">
       <h2>Quick check</h2>
-      <p>Before we continue with the short quiz, Have you finish the lesson materials above?.</p>
-      <button type="button" className="btn primary" onClick={() => setUnlocked(true)}>
-        I’ve finished with the learning materials.
-      </button>
+      <p>
+        The quick check unlocks in{' '}
+        <strong role="timer">{minutes}:{seconds}</strong>.
+      </p>
     </section>
   )
 }
 
-// One page per module, chosen by the address in the browser:
-//   /modules/scoping                    → Case Scoping, first lesson
-//   /modules/scoping/scoping-roles      → Case Scoping, the "Assigning Roles" lesson
-//
 // Props (all optional, so the page also works on its own):
 //   completed         array of completed lesson ids (kept internally if not given)
 //   onToggleComplete  called with a lesson id (use it to save progress to the backend)
@@ -144,7 +166,7 @@ function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onB
     window.scrollTo({ top: 0 })
   }, [moduleId, lessonId])
 
-  // Unknown module in the address → go to the first module
+  // Unknown module in the address goes to the first module
   useEffect(() => {
     if (moduleIndex === -1) navigate(`/modules/${modules[0].id}`)
   }, [moduleIndex])
@@ -159,6 +181,11 @@ function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onB
   const active = items[index]
   const isLast = index === items.length - 1
   const isDone = completed.includes(active.id)
+
+  // Called when the quick check is passed. Only ever marks complete, never un-marks.
+  const markDone = () => {
+    if (!isDone) onToggleComplete(active.id)
+  }
 
   const lessons = items.filter((i) => i.type !== 'quiz')
   const lessonsDone = lessons.filter((i) => completed.includes(i.id)).length
@@ -250,9 +277,15 @@ function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onB
 
                 {active.check?.length > 0 && (
                   active.gateCheck === false ? (
-                    <QuickCheck key={active.id} questions={active.check} />
+                    <QuickCheck key={active.id} questions={active.check} onPass={markDone} />
                   ) : (
-                    <GatedCheck key={active.id} questions={active.check} startUnlocked={isDone} />
+                    <GatedCheck
+                      key={active.id}
+                      lessonId={active.id}
+                      questions={active.check}
+                      startUnlocked={isDone}
+                      onPass={markDone}
+                    />
                   )
                 )}
               </>
@@ -263,12 +296,6 @@ function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onB
                 <button type="button" className="btn" disabled>Previous</button>
               ) : (
                 <Link className="btn" to={lessonPath(items[index - 1])}>Previous</Link>
-              )}
-
-              {active.type !== 'quiz' && (
-                <button type="button" className={`btn ${isDone ? '' : 'primary'}`} onClick={() => onToggleComplete(active.id)}>
-                  {isDone ? 'Mark as not complete' : 'Mark as complete'}
-                </button>
               )}
 
               {isLast ? (
