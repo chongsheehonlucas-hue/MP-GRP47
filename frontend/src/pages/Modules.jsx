@@ -107,9 +107,6 @@ function QuickCheck({ questions, onPass }) {
 
 // How long a learner must spend on a lesson before its quick check unlocks
 const LOCK_SECONDS = 5
-
-// When each lesson was first opened, so leaving and coming back doesn't restart the timer.
-// (Cleared when the page is refreshed.)
 const lessonStartTimes = {}
 
 // Hides the quick check until LOCK_SECONDS have passed since the lesson was opened.
