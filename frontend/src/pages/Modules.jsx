@@ -106,7 +106,7 @@ function QuickCheck({ questions, onPass }) {
 }
 
 // How long a learner must spend on a lesson before its quick check unlocks
-const LOCK_SECONDS = 5 * 60
+const LOCK_SECONDS = 5
 
 // When each lesson was first opened, so leaving and coming back doesn't restart the timer.
 // (Cleared when the page is refreshed.)
@@ -144,10 +144,6 @@ function GatedCheck({ lessonId, questions, startUnlocked, onPass }) {
   )
 }
 
-// One page per module, chosen by the address in the browser:
-//   /modules/scoping                    → Case Scoping, first lesson
-//   /modules/scoping/scoping-roles      → Case Scoping, the "Assigning Roles" lesson
-//
 // Props (all optional, so the page also works on its own):
 //   completed         array of completed lesson ids (kept internally if not given)
 //   onToggleComplete  called with a lesson id (use it to save progress to the backend)
@@ -173,7 +169,7 @@ function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onB
     window.scrollTo({ top: 0 })
   }, [moduleId, lessonId])
 
-  // Unknown module in the address → go to the first module
+  // Unknown module in the address goes to the first module
   useEffect(() => {
     if (moduleIndex === -1) navigate(`/modules/${modules[0].id}`)
   }, [moduleIndex])

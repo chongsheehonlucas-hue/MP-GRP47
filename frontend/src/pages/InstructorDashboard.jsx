@@ -15,6 +15,10 @@ import { MODULES, CASES } from '../data/courseContent.js'
 import { INSTRUCTOR_SAMPLE } from '../data/instructorSample.js'
 import { loadClassResults } from '../data/instructorApi.js'
 import { NOT_BUILT_YET } from '../data/links.js'
+import { Link } from '../router'
+
+//page ids for each module present in data/modules.js
+const MODULE_PAGE_IDS = ['legal', 'scoping', 'risk', 'equipment']
 
 /* ---------- Calculations ---------- */
 
@@ -50,7 +54,7 @@ function attentionReason(student) {
 
 /* ---------- One module card (class results) ---------- */
 
-function ModuleCard({ module, stats, totalStudents }) {
+function ModuleCard({ module, stats, totalStudents, pagePath }) {
   const percent = toPercent(stats.studentsFinished, totalStudents)
 
   return (
@@ -81,10 +85,10 @@ function ModuleCard({ module, stats, totalStudents }) {
 
         <div className="card__actions">
           {/* Review = see the module as a student sees it. Edit = change its content. */}
-          <a className="btn btn--secondary" href={NOT_BUILT_YET} aria-label={'Review ' + module.title}>
+          <Link className="btn btn--secondary" to={pagePath} aria-label={'Review ' + module.title}>
             <Icon name="eye" size={18} />
             Review
-          </a>
+          </Link>
           {/* Open item: the content editor is an optional add-on, so Edit is a placeholder for now */}
           <a className="btn btn--primary" href={NOT_BUILT_YET} aria-label={'Edit ' + module.title + ' content'}>
             <Icon name="pencil" size={18} />
@@ -199,12 +203,13 @@ function ClassOverview({ classResults, onOpenStudentAnalysis }) {
             </div>
 
             <div className="card-grid">
-              {MODULES.map((module) => (
+              {MODULES.map((module, index) => (
                 <ModuleCard
                   key={module.id}
                   module={module}
                   stats={statsFor(module)}
                   totalStudents={classResults.totalStudents}
+                  pagePath={'/modules/' + MODULE_PAGE_IDS[index]}
                 />
               ))}
             </div>
