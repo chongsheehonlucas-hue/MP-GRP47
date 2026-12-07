@@ -8,7 +8,7 @@ const tables = [
     intro: '',
     rows: [
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Forensic-Laptop-Image.jpeg',
         credit: '',
         item: 'Forensic laptop (with standard forensic tools installed)',
         what: 'Runs the forensic tools on site, for example to capture data from a running computer (Task 4)',
@@ -16,7 +16,7 @@ const tables = [
         depth: '4.2',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Write-Blocker-Image.jpeg',
         credit: '',
         item: 'Hardware write-blocker',
         what: 'Sits between the evidence storage and the forensic laptop and stops any writes to the evidence, so drives and removable media can be previewed or imaged (Tasks 3, 7)',
@@ -24,7 +24,7 @@ const tables = [
         depth: '4.2',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/USB-License-Dongle.jpeg',
         credit: '',
         item: 'Forensic tool licence dongles',
         what: 'Unlock the licensed forensic software on the laptop, so it can run at the scene*',
@@ -32,7 +32,7 @@ const tables = [
         depth: '4.2',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Hard-Drive-Image.jpeg',
         credit: '',
         item: 'External storage for images and captured data (external hard drives, SD cards)',
         what: 'Hold the forensic images, clones and remote data captured at the scene; the suspect’s own media must never be used (Tasks 4, 6)',
@@ -40,7 +40,7 @@ const tables = [
         depth: '4.3',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Caine-Boot-Media-Image.jpeg',
         credit: '',
         item: 'Forensic boot media (bootable CD, DVD or USB)',
         what: 'Starts a computer into its own forensic system, so built-in storage can be imaged without removing it',
@@ -48,7 +48,7 @@ const tables = [
         depth: '4.2',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Disk-Reader-Image.jpeg',
         credit: '',
         item: 'Disc reader that can’t write',
         what: 'Previews CDs and DVDs without writing to them (Task 7)',
@@ -62,7 +62,7 @@ const tables = [
     intro: '',
     rows: [
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/screwdriver.jpeg',
         credit: '',
         item: 'Screwdrivers (flat, star, hexagonal and model-specific, e.g. for HP or Apple)',
         what: 'Open the computer case to find the hard drives (Task 5)',
@@ -70,7 +70,7 @@ const tables = [
         depth: '–',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Pliers.jpeg',
         credit: '',
         item: 'Pliers (standard and pointed)',
         what: 'Grip and remove small parts while taking a computer apart*',
@@ -78,7 +78,7 @@ const tables = [
         depth: '–',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Clamps.jpeg',
         credit: '',
         item: 'Clamps for cutting cables',
         what: 'Cut cables where needed',
@@ -86,7 +86,7 @@ const tables = [
         depth: '–',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/tweezers.jpeg',
         credit: '',
         item: 'Small tweezers',
         what: 'Pick up tiny screws and small parts*',
@@ -100,7 +100,7 @@ const tables = [
     intro: 'Six items of equipment are needed for recording the scene and every item seized, all taught in depth in topic 4.5. Where possible, one person, the evidence custodian, looks after all of this at the scene.',
     rows: [
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Camera-Image.jpeg',
         credit: '',
         item: 'Photo or video camera',
         what: 'Records the scene, each device and how it’s connected, and screen contents with the date, time and time zone shown (Task 2)',
@@ -108,7 +108,7 @@ const tables = [
         depth: '4.5',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Notebook-Image.jpeg',
         credit: '',
         item: 'Hard-bound notebook',
         what: 'Records every action taken, who did it, where and when, and device serial numbers that may not appear in the image* (Tasks 2, 7)',
@@ -116,7 +116,7 @@ const tables = [
         depth: '4.5',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Chain-of-Custody-Image.jpeg',
         credit: '',
         item: 'Chain-of-custody forms',
         what: 'Record where each item goes next and who is responsible for it during transfers, starting from the seizure',
@@ -124,7 +124,7 @@ const tables = [
         depth: '4.5',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Permanent-Markers-Image.jpeg',
         credit: '',
         item: 'Permanent markers',
         what: 'Mark discs directly, because sticky labels shouldn’t go on them (Task 9)',
@@ -132,7 +132,7 @@ const tables = [
         depth: '4.5',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Labels-Image.jpeg',
         credit: '',
         item: 'Labels for parts of the equipment and power supplies',
         what: 'Label each drive, part and power supply, so it can be matched to its device later',
@@ -140,7 +140,7 @@ const tables = [
         depth: '4.5',
       },
       {
-        photo: '',
+        photo: '/media/equipment/cheatsheet 4.1/Evidence-Tags-Image.jpg',
         credit: '',
         item: 'Evidence tags',
         what: 'Uniquely identify each item seized (Task 9)',
