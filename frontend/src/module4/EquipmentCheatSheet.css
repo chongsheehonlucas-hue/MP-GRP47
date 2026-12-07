@@ -1,0 +1,343 @@
+/* 4.1 forensic equipment cheat sheet. Uses my site tokens from tokens.css. */
+
+/* ---------- Outer box ---------- */
+/* container-type makes this box a "container": the @container rule at the
+   end of this file checks THIS box's width (not the browser window's) and
+   switches to the narrow layout when the box is under 700px wide. */
+.Module_4 .Module_4-cheat {
+  container-type: inline-size;
+  overflow: hidden;
+  border-top: 5px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+
+/* The padding sits on this inner box, because a container query can only
+   restyle what's inside the container, not the container itself. */
+.Module_4 .Module_4-cheat-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px 28px 32px;
+}
+
+/* ---------- Heading and intro ---------- */
+.Module_4 .Module_4-cheat-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.Module_4 .Module_4-cheat-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy-900);
+}
+
+.Module_4 .Module_4-cheat-intro {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: #3E4A5C;
+}
+
+/* ---------- Table cards ---------- */
+.Module_4 .Module_4-cheat-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.Module_4 .Module_4-cheat-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 14px;
+}
+
+.Module_4 .Module_4-cheat-card-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy-900);
+}
+
+.Module_4 .Module_4-cheat-card-intro {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #3E4A5C;
+}
+
+/* ---------- The table ---------- */
+/* border-collapse: one shared line between cells instead of double borders.
+   table-layout: fixed: the column widths below are followed exactly. */
+.Module_4 .Module_4-cheat-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* Photo: 20px edge gap + 104px. In depth: 16px gap + 72px + 20px edge gap.
+   The other three share what's left, about 1.15 : 1.7 : 1.35. */
+.Module_4 .Module_4-cheat-col-photo {
+  width: 124px;
+}
+
+.Module_4 .Module_4-cheat-col-item {
+  width: 27.4%;
+}
+
+.Module_4 .Module_4-cheat-col-what {
+  width: 40.5%;
+}
+
+.Module_4 .Module_4-cheat-col-before {
+  width: 32.1%;
+}
+
+.Module_4 .Module_4-cheat-col-depth {
+  width: 108px;
+}
+
+.Module_4 .Module_4-cheat-table thead th {
+  padding: 10px 0 10px 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  color: #5B6676;
+}
+
+/* Body cells: 16px between columns, content at the top */
+.Module_4 .Module_4-cheat-table tbody td,
+.Module_4 .Module_4-cheat-table tbody th {
+  padding: 16px 0 16px 16px;
+  border-bottom: 1px solid #EEF1F5;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* 20px at the table's left and right edges */
+.Module_4 .Module_4-cheat-table thead th:first-child,
+.Module_4 .Module_4-cheat-table tbody td:first-child {
+  padding-left: 20px;
+}
+
+.Module_4 .Module_4-cheat-table thead th:last-child,
+.Module_4 .Module_4-cheat-table tbody td:last-child {
+  padding-right: 20px;
+}
+
+/* ---------- Cell contents ---------- */
+.Module_4 .Module_4-cheat-item {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--navy-900);
+}
+
+.Module_4 .Module_4-cheat-text-cell {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #3E4A5C;
+}
+
+.Module_4 .Module_4-cheat-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--warn-bg);
+  color: var(--navy-900);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Photo slot, centred in the Photo column */
+.Module_4 .Module_4-cheat-photo {
+  box-sizing: border-box;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.Module_4 .Module_4-cheat-photo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed #B8C1CE;
+  background: #F8FAFC;
+}
+
+.Module_4 .Module_4-cheat-photo-icon {
+  width: 24px;
+  height: 24px;
+  color: #8A94A3;
+}
+
+.Module_4 .Module_4-cheat-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.Module_4 .Module_4-cheat-credit {
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.4;
+  color: #5B6676;
+}
+
+.Module_4 .Module_4-cheat-credit-wide {
+  display: block;
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* Only used on narrow screens (see the @container rule below) */
+.Module_4 .Module_4-cheat-credit-narrow,
+.Module_4 .Module_4-cheat-cell-label {
+  display: none;
+}
+
+/* ---------- Footnote ---------- */
+.Module_4 .Module_4-cheat-footnote {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #5B6676;
+}
+
+/* ---------- Narrow layout: the cheat sheet's box is under 700px ---------- */
+/* A container query is like a media query, but it checks the width of the
+   container box (.Module_4-cheat) instead of the whole browser window. */
+@container (max-width: 699px) {
+  .Module_4 .Module_4-cheat-inner {
+    gap: 20px;
+    padding: 22px 18px 24px;
+  }
+
+  .Module_4 .Module_4-cheat-heading {
+    font-size: 24px;
+  }
+
+  .Module_4 .Module_4-cheat-card-top {
+    padding: 16px;
+  }
+
+  .Module_4 .Module_4-cheat-card-title {
+    font-size: 18px;
+  }
+
+  /* Hide the header row; each row becomes its own small card */
+  .Module_4 .Module_4-cheat-table thead,
+  .Module_4 .Module_4-cheat-table colgroup {
+    display: none;
+  }
+
+  .Module_4 .Module_4-cheat-table,
+  .Module_4 .Module_4-cheat-table tbody {
+    display: block;
+  }
+
+  /* Each row: photo and item name side by side, then the rest full width */
+  .Module_4 .Module_4-cheat-row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: start;
+    gap: 10px 12px;
+    padding: 16px;
+    border-bottom: 1px solid #EEF1F5;
+  }
+
+  .Module_4 .Module_4-cheat-table tbody td,
+  .Module_4 .Module_4-cheat-table tbody th {
+    display: block;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  /* Remove the wide layout's 20px edge gaps too (the row has its own padding) */
+  .Module_4 .Module_4-cheat-table tbody td:first-child,
+  .Module_4 .Module_4-cheat-table tbody td:last-child {
+    padding: 0;
+  }
+
+  .Module_4 .Module_4-cheat-what,
+  .Module_4 .Module_4-cheat-before,
+  .Module_4 .Module_4-cheat-depth {
+    grid-column: 1 / -1;
+  }
+
+  .Module_4 .Module_4-cheat-photo {
+    width: 64px;
+    height: 64px;
+    margin: 0;
+  }
+
+  .Module_4 .Module_4-cheat-photo-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* The credit moves from under the photo to the In depth line */
+  .Module_4 .Module_4-cheat-credit-wide {
+    display: none;
+  }
+
+  .Module_4 .Module_4-cheat-credit-narrow {
+    display: block;
+  }
+
+  .Module_4 .Module_4-cheat-cell-label {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5B6676;
+  }
+
+  /* In depth line: label and tag on the left, credit on the right */
+  .Module_4 .Module_4-cheat-table tbody .Module_4-cheat-depth {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+
+  .Module_4 .Module_4-cheat-depth-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .Module_4 .Module_4-cheat-depth-group .Module_4-cheat-cell-label {
+    margin-bottom: 0;
+  }
+}

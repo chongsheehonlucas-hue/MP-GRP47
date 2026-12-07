@@ -18,6 +18,8 @@
 //      },
 //    ],
 
+import { equipmentModule } from '../module4/module4Data.js'
+
 // Placeholder question used on every lesson for now. Replace `check: sampleCheck`
 const sampleCheck = [
   {
@@ -128,19 +130,5 @@ export const modules = [
       { id: 'risk-quiz', title: 'Knowledge check', type: 'quiz' },
     ],
   },
-  {
-    id: 'equipment',
-    title: 'Equipment Readiness',
-    area: 'equipment_readiness',
-    summary: 'placeholder.',
-    submodules: [
-      { id: 'equip-equipment', title: 'Explaining Why Equipment Readiness Matters', content: 'Written content here.', check: sampleCheck },
-      { id: 'equip-identify', title: 'Learning to Identify Target Devices and Storage Types', content: 'Written content here.', check: sampleCheck },
-      { id: 'equip-writeblockers', title: 'Learning Write-Blockers and Forensics Imaging Tools', content: 'Written content here.', check: sampleCheck },
-      { id: 'equip-hashing', title: 'Learning Hashing and Destination Drive Protection', content: 'Written content here.', check: sampleCheck },
-      { id: 'equip-mobile', title: 'Learning Mobile Phone Isolation and Power', content: 'Written content here.', check: sampleCheck },
-      { id: 'equip-documentation', title: 'Learning Documentation, Packaging and Transport', content: 'Written content here.', check: sampleCheck },
-      { id: 'equip-quiz', title: 'Knowledge check', type: 'quiz' },
-    ],
-  },
+  equipmentModule,
 ]
