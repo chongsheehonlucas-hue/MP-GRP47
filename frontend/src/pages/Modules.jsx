@@ -275,6 +275,8 @@ function Modules({ completed: completedProp, onToggleComplete: onToggleProp, onB
                   </section>
                 )}
 
+                {active.page && <active.page />}
+
                 {active.check?.length > 0 && (
                   active.gateCheck === false ? (
                     <QuickCheck key={active.id} questions={active.check} onPass={markDone} />

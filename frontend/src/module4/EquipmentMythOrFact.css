@@ -1,0 +1,272 @@
+/* 4.0 myth-or-fact activity. Uses my site tokens from tokens.css. */
+
+/* ---------- Outer block ---------- */
+.Module_4 .Module_4-mof {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* The timeline above has a 24px bottom margin. Touching margins
+     collapse to the larger one, so the gap between them is 32px. */
+  margin-top: 32px;
+  padding: 28px 28px 30px;
+  overflow: hidden;
+  border-top: 5px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+
+/* ---------- Header ---------- */
+.Module_4 .Module_4-mof-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.Module_4 .Module_4-mof-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.Module_4 .Module_4-mof-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #5B6676;
+}
+
+.Module_4 .Module_4-mof-progress {
+  display: flex;
+  gap: 6px;
+}
+
+.Module_4 .Module_4-mof-progress-bar {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.Module_4 .Module_4-mof-progress-bar-done {
+  background: var(--navy-900);
+}
+
+.Module_4 .Module_4-mof-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy-900);
+}
+
+/* The title only gets focus from our code (after "Next question" or
+   "Start again"), so it doesn't need a visible outline. */
+.Module_4 .Module_4-mof-title:focus {
+  outline: none;
+}
+
+.Module_4 .Module_4-mof-prompt {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: #3E4A5C;
+}
+
+.Module_4 .Module_4-mof-prompt-answer {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+/* ---------- Cards ---------- */
+.Module_4 .Module_4-mof-cards {
+  display: grid;
+  /* Side by side when there's room for two 260px cards, stacked otherwise */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.Module_4 .Module_4-mof-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 190px;
+  padding: 20px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  font-family: var(--font-body);
+  text-align: left;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+
+/* Hover and press only before a pick */
+.Module_4 .Module_4-mof-card-choosable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(15, 27, 45, 0.12);
+}
+
+.Module_4 .Module_4-mof-card-choosable:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+/* After a pick */
+.Module_4 .Module_4-mof-card-fact {
+  border-color: #15803D;
+  cursor: default;
+}
+
+.Module_4 .Module_4-mof-card-myth {
+  border-color: #B42318;
+  cursor: default;
+}
+
+.Module_4 .Module_4-mof-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.Module_4 .Module_4-mof-letter {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--navy-900);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.Module_4 .Module_4-mof-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+.Module_4 .Module_4-mof-tag-fact {
+  background: #E8F6EC;
+  color: #166534;
+}
+
+.Module_4 .Module_4-mof-tag-myth {
+  background: #FDECEA;
+  color: #B42318;
+}
+
+.Module_4 .Module_4-mof-statement {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--navy-900);
+}
+
+/* margin-top: auto pushes the hint to the bottom of the card */
+.Module_4 .Module_4-mof-hint {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #5B6676;
+}
+
+/* ---------- Why box ---------- */
+.Module_4 .Module_4-mof-why {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.Module_4 .Module_4-mof-why-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.Module_4 .Module_4-mof-why-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3E4A5C;
+}
+
+/* ---------- Footer ---------- */
+.Module_4 .Module_4-mof-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.Module_4 .Module_4-mof-score {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.Module_4 .Module_4-mof-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.Module_4 .Module_4-mof-button-next {
+  border: none;
+  background: var(--navy-900);
+  color: var(--on-navy);
+}
+
+.Module_4 .Module_4-mof-button-restart {
+  border: 2px solid var(--navy-900);
+  background: var(--surface);
+  color: var(--navy-900);
+}
+
+/* ---------- Keyboard focus ---------- */
+.Module_4 .Module_4-mof-card:focus-visible,
+.Module_4 .Module_4-mof-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Narrow screens (under 600px) ---------- */
+@media (max-width: 599px) {
+  .Module_4 .Module_4-mof {
+    padding: 22px 18px 24px;
+  }
+
+  .Module_4 .Module_4-mof-title {
+    font-size: 24px;
+  }
+}
