@@ -274,7 +274,6 @@ function EquipmentCheatSheet() {
           )
         })}
 
-        <p className="Module_4-cheat-footnote">* = inference, our conclusion from the sources</p>
       </div>
     </div>
   )
