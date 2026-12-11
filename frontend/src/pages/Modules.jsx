@@ -8,6 +8,7 @@ import Header from '../components/Header.jsx'
 // Shows one piece of lesson material: a video, slides, or a downloadable file.
 // PDFs and external embed links (e.g. Google Slides) can be shown in the page
 function Material({ item }) {
+  const [enlarged, setEnlarged] = useState(false) // checks if the pop-up is open
   const src = item.src
   const canEmbed = /\.pdf($|[?#])/i.test(src) || /^https?:\/\//i.test(src)
 
@@ -20,7 +21,29 @@ function Material({ item }) {
       )}
 
       {item.type === 'slides' && canEmbed && (
+        <>
           <iframe title={item.title || 'Slides'} src={src} />
+          <button type="button" className="btn" onClick={() => setEnlarged(true)}>
+            Enlarge slides
+          </button>
+
+          {enlarged && (
+            <div className="slide-popup" onClick={() => setEnlarged(false)}>
+              <div
+                className="slide-popup__box"
+                role="dialog"
+                aria-modal="true"
+                aria-label={item.title || 'Slides'}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button type="button" className="btn slide-popup__close" onClick={() => setEnlarged(false)}>
+                  Close
+                </button>
+                <iframe title={item.title || 'Slides'} src={src} />
+              </div>
+            </div>
+          )}
+        </>
       )}
 
       {item.type === 'file' && (
