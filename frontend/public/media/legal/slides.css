@@ -1,0 +1,42 @@
+/* Look of the Module 1 slide decks, using the website's colours and fonts.
+   To update a PDF: edit the .html file, open it in Chrome, then Print > Save as PDF
+   (background graphics on) and save over the matching PDF in this folder. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 22px/1.5 Inter, system-ui, sans-serif; color: #0f1b2d; }
+
+.slide { width: 1280px; height: 720px; background: #f5f6f8; display: flex; flex-direction: column; overflow: hidden; break-after: page; }
+.slide:last-child { break-after: auto; }
+.top { background: #0f1b2d; color: #fff; padding: 15px 64px; display: flex; justify-content: space-between; align-items: center; font: 600 17px 'Space Grotesk', sans-serif; }
+.top span:last-child { font: 500 15px 'JetBrains Mono', monospace; color: #c9d2e0; }
+.tape { height: 8px; flex: none; background: repeating-linear-gradient(135deg, #f5b700 0 11px, #0f1b2d 11px 22px); }
+.body { flex: 1; padding: 40px 64px 36px; display: flex; flex-direction: column; }
+.label { font: 600 16px 'JetBrains Mono', monospace; color: #4b5565; text-transform: uppercase; letter-spacing: .05em; }
+h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
+h2 { font-size: 42px; margin: 6px 0 10px; }
+h3 { font-size: 25px; margin-bottom: 8px; }
+.lead { font-size: 23px; color: #4b5565; max-width: 1080px; }
+
+.grid { display: grid; gap: 20px; margin-top: 28px; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: #fff; border: 1px solid #dde2ea; border-radius: 14px; padding: 24px; }
+.card p { font-size: 20px; color: #4b5565; }
+.num { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: #f5b700; font: 700 21px 'Space Grotesk', sans-serif; margin-bottom: 14px; }
+.note { margin-top: 24px; background: #fff5d8; border: 1px solid #f3d783; border-radius: 12px; padding: 16px 22px; font-size: 21px; }
+.src { margin-top: auto; padding-top: 14px; font-size: 15px; color: #5e6878; }
+
+table { width: 100%; margin-top: 26px; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid #dde2ea; border-radius: 14px; overflow: hidden; font-size: 20px; }
+th { background: #0f1b2d; color: #fff; text-align: left; font: 600 19px 'Space Grotesk', sans-serif; }
+th, td { padding: 14px 22px; vertical-align: top; }
+td { border-top: 1px solid #dde2ea; }
+td:first-child { font-weight: 600; }
+
+.cover { background: #0f1b2d; color: #fff; }
+.cover .body { justify-content: center; padding-left: 96px; }
+.cover .label { color: #f5b700; }
+.cover h1 { font-size: 70px; margin: 16px 0 20px; max-width: 980px; }
+.cover p:last-child { font-size: 27px; color: #c9d2e0; max-width: 860px; }
